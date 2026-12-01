@@ -12,9 +12,12 @@
   #hud { position: fixed; inset: 0; pointer-events: none; display: none; }
   #title { position: absolute; top: 8%; width: 100%; text-align: center; color: #d8dddd; font-size: clamp(28px, 5vw, 58px); letter-spacing: 5px; text-shadow: 0 0 18px #b00000; }
   #subtitle { position: absolute; top: 19%; width: 100%; text-align: center; color: #aaa; letter-spacing: 2px; }
-  #menu, #gameOver, #scare { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 40%, #242724 0%, #101211 42%, #030405 100%); z-index: 5; }
-  #menu h1 { margin: 0 12px 10px; font-size: clamp(32px, 7vw, 76px); letter-spacing: 4px; color: #e5e5e5; text-shadow: 0 0 22px #a00000; }
-  #menu p { color: #aaa; margin: 8px 20px 24px; line-height: 1.6; }
+  #menu, #gameOver, #scare { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(ellipse at 50% 42%,rgba(13,20,23,.66),rgba(4,7,9,.88) 72%,rgba(2,3,4,.93)); z-index: 5; }
+  #menu { background: radial-gradient(ellipse at 50% 42%,rgba(13,20,23,.26),rgba(4,7,9,.56) 72%,rgba(2,3,4,.76)); }
+  #menu::before { content:""; position:absolute; inset:18px; border:1px solid #6ccbd566; box-shadow:inset 0 0 35px #65b8d01a,0 0 28px #8f6cd322; pointer-events:none; }
+  #menu::after { content:""; position:absolute; inset:25px; border:1px solid #a48ad333; pointer-events:none; }
+  #menu h1 { position:relative; margin: 0 12px 10px; font-size: clamp(32px, 7vw, 76px); letter-spacing: 4px; color: #e5e5e5; text-shadow: 0 0 22px #a00000; }
+  #menu p { color: #d0d0ca; margin: 8px 20px 24px; line-height: 1.6; text-shadow:0 2px 6px #000; }
   #monsterPicker { display: grid; gap: 8px; margin: 0 20px 24px; color: #c9c4bd; font-size: 12px; letter-spacing: 2px; text-align: left; }
   #monsterSelect { min-width: 230px; padding: 11px 14px; border: 1px solid #73594a; background: #171513; color: white; font: inherit; letter-spacing: 1px; }
   button { cursor: pointer; border: 1px solid #9a5b43; background: linear-gradient(180deg,#642e22,#381711); color: white; padding: 14px 34px; font-size: 17px; letter-spacing: 2px; box-shadow: 0 5px 18px #0009; transition: background .2s, transform .2s; }
@@ -25,6 +28,25 @@
   #staminaLabel { position: absolute; bottom: 43px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 2px; color: #bbb; }
   #message { position: absolute; top: 5%; width: 100%; text-align: center; color: #eee; font-size: 14px; letter-spacing: 2px; text-shadow: 0 2px 5px black; }
   #objective { position: absolute; top: 9%; width: 100%; text-align: center; color: #d3b88a; font-size: 11px; letter-spacing: 2px; text-shadow: 0 2px 5px black; }
+  #missionPanel { position: absolute; top: 22px; right: 22px; width: min(250px, 34vw); padding: 14px 16px; border: 1px solid #81705488; background: linear-gradient(135deg,#111512dd,#080a09bb); box-shadow: 0 8px 26px #0008; }
+  #missionTitle { margin-bottom: 10px; color: #d8c293; font-size: 11px; letter-spacing: 2px; }
+  .missionStep { padding: 5px 0; color: #aaa99f; font-size: 11px; line-height: 1.4; letter-spacing: .4px; }
+  .missionStep.done { color: #8dbe8f; }
+  .missionStep.active { color: #f1d899; }
+  #inventory { position: absolute; top: 22px; left: 22px; color: #ccc5b4; font-size: 11px; line-height: 1.8; letter-spacing: 1px; text-shadow: 0 2px 5px #000; }
+  #floorIndicator { position: absolute; bottom: 24px; right: 22px; padding: 8px 11px; border: 1px solid #aaa5; background: #101210bb; color: #d0c6ae; font-size: 10px; letter-spacing: 2px; }
+  #mapWrap { position: absolute; right: 22px; bottom: 66px; width: 154px; height: 154px; padding: 5px; border: 1px solid #b1a27699; background: #070a09dc; display: none; }
+  #mapCanvas { width: 100%; height: 100%; }
+  #pauseOverlay { position: fixed; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: #050706d9; text-align: center; }
+  #pauseOverlay { pointer-events: auto; }
+  #pauseOverlay h2 { margin: 0; color: #e4dcc8; letter-spacing: 5px; }
+  #pauseOverlay p { color: #aaa; }
+  #flashlightStatus { position: absolute; left: 22px; bottom: 26px; color: #c9c4b8; font-size: 10px; letter-spacing: 1px; text-shadow: 0 2px 5px #000; }
+  #pauseBtn, #mapBtn { position: absolute; z-index: 3; padding: 8px 11px; border: 1px solid #aaa8; background: #101210bb; color: #ddd; font-size: 10px; letter-spacing: 1px; pointer-events: auto; }
+  #pauseBtn { top: 22px; left: 180px; }
+  #mapBtn { right: 22px; bottom: 226px; }
+  #runWarning { position: absolute; z-index: 2; top: 34%; left: 50%; display: none; transform: translate(-50%,-50%); color: #ff2020; font-size: clamp(42px, 9vw, 92px); font-weight: 900; font-style: italic; letter-spacing: 8px; text-shadow: 0 0 18px #f00, 0 4px 8px #000; animation: runPulse .35s infinite alternate; }
+  #safeZone { position: absolute; z-index: 2; top: 34%; left: 50%; display: none; transform: translateX(-50%); color: #8fea9a; font-size: clamp(18px, 4vw, 32px); font-weight: bold; letter-spacing: 3px; text-shadow: 0 0 16px #138b37, 0 2px 5px #000; }
   #interactHint { position: absolute; bottom: 82px; width: 100%; text-align: center; color: #f3d9a1; font-size: 13px; letter-spacing: 1.5px; text-shadow: 0 2px 6px black; }
   #crosshair { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border: 1px solid #ddd; border-radius: 50%; transform: translate(-50%,-50%); }
   #gameOver h2 { font-size: clamp(34px, 7vw, 70px); color: #d21c27; text-shadow: 0 0 20px #900; }
@@ -38,6 +60,15 @@
     #keyboardInstructions { display: none; }
     #mobileInstructions { display: block !important; }
     #hud #interactHint { bottom: 178px; font-size: 11px; }
+    #missionPanel { top: 21%; right: 10px; width: min(190px, 44vw); padding: 9px 10px; }
+    #missionTitle { margin-bottom: 5px; font-size: 9px; }
+    .missionStep { padding: 3px 0; font-size: 9px; }
+    #inventory { top: 20%; left: 10px; font-size: 9px; }
+    #floorIndicator { top: 11%; right: 10px; bottom: auto; }
+    #mapWrap { top: calc(20% + 76px); left: 10px; right: auto; bottom: auto; width: 112px; height: 112px; }
+    #flashlightStatus { display: none; }
+    #mapBtn { top: 12px; right: 10px; bottom: auto; }
+    #pauseBtn { top: 12px; left: 10px; }
     #staminaWrap { top: 16%; bottom: auto; width: min(180px, 50vw); }
     #staminaLabel { top: calc(16% - 18px); bottom: auto; }
     #mobileControls { position: fixed; inset: 0; display: block; pointer-events: none; touch-action: none; }
@@ -49,12 +80,13 @@
     .touchButton:active, .touchButton.active { background: #854832ee; transform: scale(.96); }
   }
   @keyframes flash { from { background:#090000; } to { background:#210000; } }
+  @keyframes runPulse { from { opacity:.72; scale:.96; } to { opacity:1; scale:1.04; } }
 </style>
 </head>
 <body>
 <div id="menu">
   <h1 id="menuTitle">NEXTBOT: BAD BREATH</h1>
-  <p>Something is hunting you inside the abandoned facility.<br>Find the maintenance key, hide in a cabinet when it gets close, then unlock the green exit.</p>
+  <p>Find the missing records, restore the basement generator,<br>unlock the restricted wards, and escape the abandoned hospital.</p>
   <label id="monsterPicker" for="monsterSelect">CHOOSE YOUR MONSTER
     <select id="monsterSelect">
       <option value="badBreath">Bad Breath</option>
@@ -63,20 +95,30 @@
     </select>
   </label>
   <button id="startBtn">START GAME</button>
-  <div id="instructions"><span id="keyboardInstructions">WASD — MOVE &nbsp; | &nbsp; MOUSE — LOOK &nbsp; | &nbsp; E — USE / OPEN<br>SHIFT — SPRINT &nbsp; | &nbsp; ESC — PAUSE / RELEASE MOUSE</span><span id="mobileInstructions">JOYSTICK — MOVE &nbsp; | &nbsp; DRAG RIGHT SIDE — LOOK<br>USE — PICK UP KEY / OPEN DOORS / HIDE &nbsp; | &nbsp; SPRINT</span></div>
+  <div id="instructions"><span id="keyboardInstructions">WASD — MOVE &nbsp; | &nbsp; MOUSE — LOOK &nbsp; | &nbsp; E — USE / OPEN<br>SHIFT — SPRINT &nbsp; | &nbsp; F — FLASHLIGHT &nbsp; | &nbsp; M — MAP &nbsp; | &nbsp; ESC — PAUSE</span><span id="mobileInstructions">JOYSTICK — MOVE &nbsp; | &nbsp; DRAG RIGHT SIDE — LOOK<br>USE — SEARCH / PICK UP / OPEN &nbsp; | &nbsp; LIGHT — TOGGLE &nbsp; | &nbsp; SPRINT — HOLD</span></div>
 </div>
 <div id="hud">
-  <div id="message">FIND THE MAINTENANCE KEY</div><div id="objective">SEARCH THE SUPPLY ROOM</div>
+  <div id="message">FIND THE BRASS KEYS</div><div id="objective">COLLECT 8 KEYS — SEARCH THE BUILDING</div>
+  <div id="runWarning" role="alert">RUN!!!</div><div id="safeZone">SAFE YARD — MONSTER CAN'T FOLLOW</div>
+  <div id="inventory"></div>
+  <button id="pauseBtn" type="button">PAUSE</button>
+  <button id="mapBtn" type="button">MAP</button>
+  <section id="missionPanel" aria-label="Mission objectives"><div id="missionTitle">FACILITY OBJECTIVES</div><div id="missionSteps"></div></section>
+  <div id="floorIndicator">GROUND FLOOR</div>
+  <div id="mapWrap"><canvas id="mapCanvas" width="144" height="144" aria-label="Facility map"></canvas></div>
+  <div id="flashlightStatus">FLASHLIGHT — F TOGGLE</div>
   <div id="interactHint"></div><div id="crosshair"></div>
   <div id="staminaLabel">STAMINA</div><div id="staminaWrap"><div id="stamina"></div></div>
   <div id="mobileControls">
     <div id="moveJoystick" role="application" aria-label="Movement joystick"><div id="moveThumb"></div></div>
     <div id="touchButtons">
       <button id="sprintButton" class="touchButton" type="button" aria-label="Hold to sprint">SPRINT</button>
+      <button id="flashlightButton" class="touchButton" type="button">LIGHT</button>
       <button id="interactButton" class="touchButton" type="button">USE</button>
     </div>
   </div>
 </div>
+<div id="pauseOverlay"><h2>PAUSED</h2><p>Take a breath. The facility is still waiting.</p><button id="resumeBtn">RESUME</button></div>
 <div id="gameOver" style="display:none">
   <h2>YOU GOT CAUGHT</h2><p id="gameOverMessage">Bad Breath found you.</p><button id="retryBtn">TRY AGAIN</button>
 </div>
@@ -92,6 +134,16 @@ const staminaBar = document.getElementById('stamina');
 const message = document.getElementById('message');
 const objective = document.getElementById('objective');
 const interactHint = document.getElementById('interactHint');
+const missionStepsElement = document.getElementById('missionSteps');
+const inventoryElement = document.getElementById('inventory');
+const floorIndicator = document.getElementById('floorIndicator');
+const mapWrap = document.getElementById('mapWrap');
+const mapCanvas = document.getElementById('mapCanvas');
+const mapContext = mapCanvas.getContext('2d');
+const flashlightStatus = document.getElementById('flashlightStatus');
+const pauseOverlay = document.getElementById('pauseOverlay');
+const runWarning = document.getElementById('runWarning');
+const safeZone = document.getElementById('safeZone');
 const menuTitle = document.getElementById('menuTitle');
 const monsterSelect = document.getElementById('monsterSelect');
 const scareFace = document.getElementById('scareFace');
@@ -101,11 +153,26 @@ const moveJoystick = document.getElementById('moveJoystick');
 const moveThumb = document.getElementById('moveThumb');
 const sprintButton = document.getElementById('sprintButton');
 const interactButton = document.getElementById('interactButton');
+const flashlightButton = document.getElementById('flashlightButton');
+const pauseButton = document.getElementById('pauseBtn');
+const mapButton = document.getElementById('mapBtn');
 const hearingRadius = 20;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x030405);
 scene.fog = new THREE.FogExp2(0x080909, 0.008);
+const floorLevels=[
+  {label:'BASEMENT',height:-4},
+  {label:'GROUND FLOOR',height:0},
+  {label:'SECOND FLOOR',height:4},
+  {label:'THIRD FLOOR',height:8},
+  {label:'ROOFTOP',height:12}
+];
+let currentFloorIndex=1;
+const groundFloorIndex=1;
+const basementFloorIndex=0;
+const elevatorPosition={x:1,z:12};
+const stairPosition={x:0,z:9};
 const camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 100);
 camera.position.set(0, 1.7, 13);
 
@@ -125,6 +192,7 @@ const moon = new THREE.DirectionalLight(0x83909a, 0.18);
 moon.position.set(-8, 15, 7); scene.add(moon);
 const playerLamp = new THREE.SpotLight(0xffdfb1, 13, 30, Math.PI/6, 0.42, 1.05);
 camera.add(playerLamp); playerLamp.position.set(0, 0, 0); playerLamp.target.position.set(0, 0, -1); camera.add(playerLamp.target);
+playerLamp.visible=false;
 scene.add(camera);
 
 function makeGrungeTexture(base, flecks, count, streaks=false) {
@@ -149,8 +217,8 @@ function makeGrungeTexture(base, flecks, count, streaks=false) {
 }
 const wallTexture=makeGrungeTexture('#383a38',['#777267','#181b1a','#705044','#a49a7e'],1800,true);
 const floorTexture=makeGrungeTexture('#292b29',['#777365','#111514','#625347','#929080'],2600);
-const wallMat = new THREE.MeshStandardMaterial({color:0xd0c8b6, map:wallTexture, roughness:0.97});
-const floorMat = new THREE.MeshStandardMaterial({color:0xb1ada1, map:floorTexture, roughness:0.96});
+const wallMat = new THREE.MeshStandardMaterial({color:0xb9c2ba, map:wallTexture, roughness:0.97});
+const floorMat = new THREE.MeshStandardMaterial({color:0xb8c1bd, map:floorTexture, roughness:0.96});
 const ceilingMat = new THREE.MeshStandardMaterial({color:0x292c2b, roughness:0.94});
 const redMat = new THREE.MeshStandardMaterial({color:0x650b10, emissive:0x240000});
 const colliders = [];
@@ -169,12 +237,13 @@ function addBox(x,y,z,w,h,d,mat,collide=true) {
   }
   return mesh;
 }
-function createDoor({x,z,width=1.65,yaw=0,name,locked=false,green=false}) {
+function createDoor({x,z,width=1.65,yaw=0,name,locked=false,green=false,floorIndex=groundFloorIndex}) {
   const height=3, depth=.16;
+  const floorY=floorLevels[floorIndex].height;
   const widthAxisX=Math.cos(yaw), widthAxisZ=-Math.sin(yaw);
   const hingeX=x-widthAxisX*width/2, hingeZ=z-widthAxisZ*width/2;
   const frame=new THREE.Group();
-  frame.position.set(x,0,z); frame.rotation.y=yaw; scene.add(frame);
+  frame.position.set(x,floorY,z); frame.rotation.y=yaw; scene.add(frame);
   for(const side of [-1,1]) {
     const jamb=new THREE.Mesh(new THREE.BoxGeometry(.14,height,.28),doorFrameMat);
     jamb.position.set(side*width/2,height/2,0); jamb.castShadow=true; frame.add(jamb);
@@ -183,7 +252,7 @@ function createDoor({x,z,width=1.65,yaw=0,name,locked=false,green=false}) {
   lintel.position.set(0,height-.08,0); lintel.castShadow=true; frame.add(lintel);
 
   const group=new THREE.Group();
-  group.position.set(hingeX,0,hingeZ); group.rotation.y=yaw; scene.add(group);
+  group.position.set(hingeX,floorY,hingeZ); group.rotation.y=yaw; scene.add(group);
   const panel=new THREE.Mesh(new THREE.BoxGeometry(width,height-.12,depth),green?exitDoorMat:doorPanelMat);
   panel.position.set(width/2,(height-.12)/2,0); panel.castShadow=true; panel.receiveShadow=true; group.add(panel);
   visionOccluders.push(panel);
@@ -195,7 +264,7 @@ function createDoor({x,z,width=1.65,yaw=0,name,locked=false,green=false}) {
   handle.position.set(width-.16,1.45,depth/2+.055); group.add(handle);
   const lockPlate=new THREE.Mesh(new THREE.BoxGeometry(.18,.28,.035),doorMetalMat);
   lockPlate.position.set(width-.16,1.28,depth/2+.035); group.add(lockPlate);
-  const door={x,z,width,yaw,baseYaw:yaw,group,locked,green,name,open:false,angle:0};
+  const door={x,z,width,yaw,baseYaw:yaw,group,frame,panel,locked,green,name,floorIndex,open:false,angle:0};
   doors.push(door);
   return door;
 }
@@ -258,25 +327,57 @@ addBox(-21,2,0,0.6,4,42,wallMat); addBox(21,2,0,0.6,4,42,wallMat);
 [
  [-12,2,-13,0.6,4,13],[-5,2,-15,14,4,0.6], [4.5,2,-12,0.6,4,12],
  [10,2,-19.05,0.6,4,3.9],[10,2,-12.95,0.6,4,3.9], [14,2,-8,13,4,0.6],
- [-15,2,-2,12,4,0.6],[-8,2,5,0.6,4,13],[-5,2,-8,8,4,0.6],[-4,2,7,0.6,4,8],
+ [-18.425,2,-2,5.15,4,0.6],[-11.575,2,-2,5.15,4,0.6],[-8,2,5,0.6,4,13],[-7.45,2,-8,3.1,4,0.6],[-2.55,2,-8,3.1,4,0.6],[-4,2,7,0.6,4,8],
  [-3.95,2,2,6.1,4,0.6],[3.95,2,2,6.1,4,0.6],
- [7,2,9,0.6,4,12], [14,2,5,12,4,0.6],[-15,2,14,12,4,0.6],
+ [7,2,5.075,0.6,4,4.65],[7,2,11.925,0.6,4,4.65], [14,2,5,12,4,0.6],[-15,2,14,12,4,0.6],
  [-1,2,16,0.6,4,9]
 ].forEach(a=>addBox(...a,wallMat));
 const corridorDoor=createDoor({x:0,z:2,width:1.62,name:'corridor door'});
+corridorDoor.open=true;
 const supplyDoor=createDoor({x:10,z:-16,width:1.62,yaw:Math.PI/2,name:'supply room door'});
+const laboratoryDoor=createDoor({x:-15,z:-2,width:1.7,name:'laboratory door',locked:true,floorIndex:basementFloorIndex});
+const generatorDoor=createDoor({x:7,z:8.5,width:1.7,yaw:Math.PI/2,name:'generator room door',floorIndex:basementFloorIndex});
+const operatingRoomDoor=createDoor({x:-5,z:-8,width:1.7,name:'operating room door',locked:true,floorIndex:2});
 const exitDoor=createDoor({x:18,z:21,width:2.5,name:'green exit',locked:true,green:true});
+const connectorDoors=[];
+for(let floorIndex=0;floorIndex<floorLevels.length;floorIndex++) {
+  if(floorIndex!==groundFloorIndex) {
+    createDoor({x:0,z:2,width:1.62,name:'corridor door',floorIndex});
+    createDoor({x:10,z:-16,width:1.62,yaw:Math.PI/2,name:'supply room door',floorIndex});
+  }
+  if(floorIndex!==basementFloorIndex)
+    connectorDoors.push(createDoor({x:-15,z:-2,width:1.7,name:'ward connector',floorIndex}));
+  if(floorIndex!==basementFloorIndex)
+    connectorDoors.push(createDoor({x:7,z:8.5,width:1.7,yaw:Math.PI/2,name:'ward connector',floorIndex}));
+  if(floorIndex!==2)
+    connectorDoors.push(createDoor({x:-5,z:-8,width:1.7,name:'ward connector',floorIndex}));
+  if(floorIndex!==groundFloorIndex)
+    connectorDoors.push(createDoor({x:18,z:21,width:2.5,name:'exterior access',locked:true,floorIndex}));
+}
 const supplySignCanvas=document.createElement('canvas');
 supplySignCanvas.width=512; supplySignCanvas.height=128;
 const supplySignContext=supplySignCanvas.getContext('2d');
 supplySignContext.fillStyle='#171915'; supplySignContext.fillRect(0,0,512,128);
 supplySignContext.strokeStyle='#b5945d'; supplySignContext.lineWidth=7; supplySignContext.strokeRect(5,5,502,118);
 supplySignContext.fillStyle='#e2c88f'; supplySignContext.font='bold 58px Arial'; supplySignContext.textAlign='center';
-supplySignContext.fillText('SUPPLY ROOM',256,82);
+supplySignContext.fillText('PHARMACY STOCK',256,82);
 const supplySignTexture=new THREE.CanvasTexture(supplySignCanvas);
 supplySignTexture.colorSpace=THREE.SRGBColorSpace;
 const supplySign=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.38),new THREE.MeshBasicMaterial({map:supplySignTexture,side:THREE.DoubleSide}));
 supplySign.position.set(9.66,3.42,-16); supplySign.rotation.y=-Math.PI/2; scene.add(supplySign);
+function addRoomSign(text,x,y,z,yaw=0,floorOffset=0) {
+  const canvas=document.createElement('canvas');
+  canvas.width=384; canvas.height=96;
+  const context=canvas.getContext('2d');
+  context.fillStyle='#171915'; context.fillRect(0,0,canvas.width,canvas.height);
+  context.strokeStyle='#b5945d'; context.lineWidth=6; context.strokeRect(4,4,canvas.width-8,canvas.height-8);
+  context.fillStyle='#e2c88f'; context.font='bold 30px Arial'; context.textAlign='center';
+  context.fillText(text,canvas.width/2,61);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.55),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
+  sign.position.set(x,y+floorOffset,z); sign.rotation.y=yaw; scene.add(sign);
+}
 // Recessed, caged fixtures make the lighting read as part of the building.
 const fixtures=[];
 const fixturePositions=[[-17,-17],[-7,-17],[5,-17],[17,-17],[-17,-7],[-2,-7],[9,-7],[17,1],[-17,7],[-2,7],[10,14],[1,18]];
@@ -284,32 +385,564 @@ const fixtureMetal=new THREE.MeshStandardMaterial({color:0x292b29,metalness:.65,
 const bulbMat=new THREE.MeshStandardMaterial({color:0xffe2b0,emissive:0xff9b42,emissiveIntensity:2.2});
 for(let i=0;i<fixturePositions.length;i++) {
   const [x,z]=fixturePositions[i];
-  const housing=new THREE.Mesh(new THREE.BoxGeometry(1.05,.13,.48),fixtureMetal);
-  housing.position.set(x,3.7,z); housing.castShadow=true; scene.add(housing);
-  const bulb=new THREE.Mesh(new THREE.BoxGeometry(.78,.045,.24),bulbMat);
-  bulb.position.set(x,3.61,z); scene.add(bulb);
-  const light=new THREE.PointLight(0xffc987,i%4===0?2.5:3.2,15,1.8);
-  light.position.set(x,3.48,z); scene.add(light);
-  fixtures.push({light,base:light.intensity,phase:Math.random()*Math.PI*2});
+  for(const floor of floorLevels) {
+    const housing=new THREE.Mesh(new THREE.BoxGeometry(1.05,.13,.48),fixtureMetal);
+    housing.position.set(x,floor.height+3.7,z); housing.castShadow=true; scene.add(housing);
+    const bulb=new THREE.Mesh(new THREE.BoxGeometry(.78,.045,.24),bulbMat.clone());
+    bulb.position.set(x,floor.height+3.61,z); scene.add(bulb);
+    const light=new THREE.PointLight(0xffc987,i%4===0?2.5:3.2,15,1.8);
+    light.position.set(x,floor.height+3.48,z); scene.add(light);
+    fixtures.push({light,bulb,base:light.intensity,phase:Math.random()*Math.PI*2});
+  }
 }
 // Small service pipes and warning stripes add scale and age to the corridors.
 const pipeMat=new THREE.MeshStandardMaterial({color:0x423e37,metalness:.62,roughness:.7});
 for(const z of [-18,-10,-2,6,14]) {
-  const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,38,8),pipeMat);
-  pipe.rotation.z=Math.PI/2; pipe.position.set(0,3.55,z); pipe.castShadow=true; scene.add(pipe);
+  for(const floor of floorLevels) {
+    const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,38,8),pipeMat);
+    pipe.rotation.z=Math.PI/2; pipe.position.set(0,floor.height+3.55,z); pipe.castShadow=true; scene.add(pipe);
+  }
 }
-// The green exit is a real hinged door; the player must bring the access key.
+// The green exit is a real hinged door; the player must forge its key.
 const exitGlow = new THREE.PointLight(0x57b878, 2.4, 10); exitGlow.position.set(18,2.7,19); scene.add(exitGlow);
 const exitSign=new THREE.Mesh(new THREE.BoxGeometry(1.35,.34,.06),new THREE.MeshBasicMaterial({color:0x48cb71}));
 exitSign.position.set(18,3.18,20.62); scene.add(exitSign);
-const accessKey=new THREE.Group();
-const keyCard=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.58),new THREE.MeshStandardMaterial({color:0x173b40,metalness:.55,roughness:.35,emissive:0x061516}));
-keyCard.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.025,.08),new THREE.MeshBasicMaterial({color:0x7ce0a2})).translateY(.072));
-accessKey.add(keyCard);
-const keyLight=new THREE.PointLight(0x55e58c,1.4,4);
-keyLight.position.set(0,.3,0); accessKey.add(keyLight);
-accessKey.position.set(15,.85,-13);
-scene.add(accessKey);
+const facilitySignCanvas=document.createElement('canvas');
+facilitySignCanvas.width=768; facilitySignCanvas.height=128;
+const facilitySignContext=facilitySignCanvas.getContext('2d');
+facilitySignContext.fillStyle='#1b211e'; facilitySignContext.fillRect(0,0,768,128);
+facilitySignContext.strokeStyle='#9e895e'; facilitySignContext.lineWidth=7; facilitySignContext.strokeRect(5,5,758,118);
+facilitySignContext.fillStyle='#dfd1af'; facilitySignContext.font='bold 48px Arial'; facilitySignContext.textAlign='center';
+facilitySignContext.fillText('ST. AGATHA  •  GENERAL HOSPITAL',384,82);
+const facilitySignTexture=new THREE.CanvasTexture(facilitySignCanvas);
+facilitySignTexture.colorSpace=THREE.SRGBColorSpace;
+const facilitySign=new THREE.Mesh(new THREE.PlaneGeometry(5.2,.86),new THREE.MeshBasicMaterial({map:facilitySignTexture,side:THREE.DoubleSide}));
+facilitySign.position.set(18,3.53,21.34); scene.add(facilitySign);
+const facadeGlassMat=new THREE.MeshStandardMaterial({color:0x283941,emissive:0x101b20,metalness:.18,roughness:.5});
+const facadeFrameMat=new THREE.MeshStandardMaterial({color:0x393a35,metalness:.48,roughness:.72});
+function addFacadeWindow(x,z,sideWall=false) {
+  const glass=new THREE.Mesh(
+    new THREE.BoxGeometry(sideWall?.07:1.55,1.3,sideWall?1.55:.07),
+    facadeGlassMat
+  );
+  glass.position.set(x,2.45,z); glass.castShadow=true; scene.add(glass);
+  for(const side of [-1,1]) {
+    const vertical=new THREE.Mesh(
+      new THREE.BoxGeometry(.12,1.48,.12),
+      facadeFrameMat
+    );
+    vertical.position.set(x+(sideWall?0:side*.8),2.45,z+(sideWall?side*.8:0));
+    vertical.castShadow=true; scene.add(vertical);
+  }
+  const railGeometry=sideWall?new THREE.BoxGeometry(.12,.12,1.72):new THREE.BoxGeometry(1.72,.12,.12);
+  for(const y of [1.77,3.13]) {
+    const rail=new THREE.Mesh(railGeometry,facadeFrameMat);
+    rail.position.set(x,y,z); rail.castShadow=true; scene.add(rail);
+  }
+}
+for(const x of [-17,-11,-5,2,9,14])addFacadeWindow(x,21.34);
+for(const z of [-16,-10,-4,2,8,14]) {
+  addFacadeWindow(21.34,z,true);
+  addFacadeWindow(-21.34,z,true);
+}
+const entranceCanopyMat=new THREE.MeshStandardMaterial({color:0x383c39,metalness:.55,roughness:.62});
+const entranceCanopy=new THREE.Mesh(new THREE.BoxGeometry(5.4,.2,1.8),entranceCanopyMat);
+entranceCanopy.position.set(18,3.18,22.15); entranceCanopy.castShadow=true; entranceCanopy.receiveShadow=true; scene.add(entranceCanopy);
+for(const x of [15.4,20.6]) {
+  const support=new THREE.Mesh(new THREE.BoxGeometry(.16,3.1,.16),entranceCanopyMat);
+  support.position.set(x,1.55,22.7); support.castShadow=true; scene.add(support);
+}
+const outdoorGroundTexture=makeGrungeTexture('#343a2b',['#62634a','#252b20','#77705a','#454b37'],3200);
+outdoorGroundTexture.repeat.set(18,18);
+const outdoorGroundMat=new THREE.MeshStandardMaterial({color:0x8d9170,map:outdoorGroundTexture,roughness:1});
+const pathMat=new THREE.MeshStandardMaterial({color:0x625f54,roughness:.95});
+addBox(0,-.29,51,60,.5,60,outdoorGroundMat,false);
+addBox(18,-.015,50,4,.08,58,pathMat,false);
+const rescueFrameMat=new THREE.MeshStandardMaterial({color:0x313431,metalness:.68,roughness:.48});
+addBox(16,2,76,.22,4,.22,rescueFrameMat);
+addBox(20,2,76,.22,4,.22,rescueFrameMat);
+const rescueBeam=new THREE.Mesh(new THREE.BoxGeometry(4.2,.22,.24),rescueFrameMat);
+rescueBeam.position.set(18,3.9,76); rescueBeam.castShadow=true; rescueBeam.receiveShadow=true; scene.add(rescueBeam);
+const rescueSignCanvas=document.createElement('canvas');
+rescueSignCanvas.width=512; rescueSignCanvas.height=128;
+const rescueSignContext=rescueSignCanvas.getContext('2d');
+rescueSignContext.fillStyle='#15351f'; rescueSignContext.fillRect(0,0,512,128);
+rescueSignContext.strokeStyle='#7ed28d'; rescueSignContext.lineWidth=7; rescueSignContext.strokeRect(5,5,502,118);
+rescueSignContext.fillStyle='#d5f4d9'; rescueSignContext.font='bold 54px Arial'; rescueSignContext.textAlign='center';
+rescueSignContext.fillText('RESCUE POINT',256,82);
+const rescueSignTexture=new THREE.CanvasTexture(rescueSignCanvas);
+rescueSignTexture.colorSpace=THREE.SRGBColorSpace;
+const rescueSign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:rescueSignTexture,side:THREE.DoubleSide}));
+rescueSign.position.set(18,3.9,75.8); rescueSign.rotation.y=Math.PI; scene.add(rescueSign);
+const rescueLight=new THREE.PointLight(0x7de28d,3.5,14);
+rescueLight.position.set(18,3.1,74); scene.add(rescueLight);
+const treeTrunkMat=new THREE.MeshStandardMaterial({color:0x403127,roughness:1});
+const treeLeafMat=new THREE.MeshStandardMaterial({color:0x253126,roughness:1});
+const treeTopMat=new THREE.MeshStandardMaterial({color:0x35402d,roughness:1});
+function addTree(x,z,scale=1) {
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.24*scale,.38*scale,2.6*scale,7),treeTrunkMat);
+  trunk.position.set(x,1.3*scale,z); trunk.castShadow=true; trunk.receiveShadow=true; scene.add(trunk);
+  for(let tier=0;tier<3;tier++) {
+    const crown=new THREE.Mesh(new THREE.ConeGeometry((1.45-tier*.2)*scale,2.1*scale,7),tier===0?treeLeafMat:treeTopMat);
+    crown.position.set(x,(2.55+tier*.9)*scale,z); crown.castShadow=true; crown.receiveShadow=true; scene.add(crown);
+  }
+  colliders.push({minX:x-.42*scale,maxX:x+.42*scale,minZ:z-.42*scale,maxZ:z+.42*scale});
+}
+[
+  [-25,31,1.2],[-20,43,.9],[-27,55,1.15],[-12,38,1.05],[-8,60,1.2],
+  [2,34,.9],[6,52,1.1],[12,67,1.2],[27,31,1.1],[29,45,1.3],
+  [25,58,.95],[4,72,1.2],[-18,70,1.1],[-29,73,.9],[-3,47,.85]
+].forEach(([x,z,scale])=>addTree(x,z,scale));
+const outdoorRockMat=new THREE.MeshStandardMaterial({color:0x4d4a3e,roughness:1});
+for(const [x,z,scale] of [[-8,28,1],[-1,62,.8],[10,43,.75],[27,70,1.2],[-27,49,.9]]) {
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(scale,0),outdoorRockMat);
+  rock.position.set(x,scale*.45,z); rock.scale.y=.55; rock.castShadow=true; rock.receiveShadow=true; scene.add(rock);
+  colliders.push({minX:x-scale*.8,maxX:x+scale*.8,minZ:z-scale*.8,maxZ:z+scale*.8});
+}
+// A workbench in the supply room lets the player forge the eight scavenged keys.
+const benchTopMat=new THREE.MeshStandardMaterial({color:0x493a2b,roughness:.9});
+const benchMetalMat=new THREE.MeshStandardMaterial({color:0x383a37,metalness:.55,roughness:.72});
+const officeScreenMat=new THREE.MeshStandardMaterial({color:0x18272a,emissive:0x17373a,emissiveIntensity:.8,roughness:.5});
+addBox(-16.5,.92,-10,2.6,.18,1.2,benchTopMat);
+for(const x of [-17.62,-15.38])for(const z of [-10.48,-9.52])addBox(x,.46,z,.12,.9,.12,benchMetalMat);
+for(const x of [-17.1,-15.9]) {
+  const monitor=new THREE.Mesh(new THREE.BoxGeometry(.78,.55,.12),benchMetalMat);
+  monitor.position.set(x,1.32,-10.36); monitor.castShadow=true; scene.add(monitor);
+  const screen=new THREE.Mesh(new THREE.BoxGeometry(.68,.42,.025),officeScreenMat);
+  screen.position.set(x,1.34,-10.285); scene.add(screen);
+}
+addBox(-19.1,1,-13,.8,2,.75,benchMetalMat);
+addBox(-19.1,1,-12.59,.48,.06,.025,doorMetalMat,false);
+const archiveShelfMat=new THREE.MeshStandardMaterial({color:0x45453e,metalness:.25,roughness:.82});
+addBox(-14.6,1.15,3.4,.25,2.3,3.6,archiveShelfMat);
+for(const y of [.5,1.05,1.6,2.2])addBox(-14.38,y,3.4,.5,.08,3.6,benchTopMat);
+addBox(16,1.12,-10.1,2.3,.22,1.05,benchTopMat);
+for(const x of [15.1,16.9])for(const z of [-10.48,-9.72])addBox(x,.52,z,.12,1,.12,benchMetalMat);
+const benchLabelCanvas=document.createElement('canvas');
+benchLabelCanvas.width=320; benchLabelCanvas.height=96;
+const benchLabelContext=benchLabelCanvas.getContext('2d');
+benchLabelContext.fillStyle='#d5bc83'; benchLabelContext.font='bold 34px Arial'; benchLabelContext.textAlign='center';
+benchLabelContext.fillText('EMERGENCY KEY',160,60);
+const benchLabelTexture=new THREE.CanvasTexture(benchLabelCanvas);
+benchLabelTexture.colorSpace=THREE.SRGBColorSpace;
+const benchLabel=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.36),new THREE.MeshBasicMaterial({map:benchLabelTexture,transparent:true,side:THREE.DoubleSide}));
+benchLabel.position.set(16,2.05,-10.68); scene.add(benchLabel);
+const furnishingMat=new THREE.MeshStandardMaterial({color:0x554b3c,roughness:.88});
+const enamelMat=new THREE.MeshStandardMaterial({color:0x34413d,metalness:.48,roughness:.62});
+function addTable(x,z,width=1.5,depth=.9) {
+  addBox(x,.92,z,width,.14,depth,furnishingMat,false);
+  for(const dx of [-width*.42,width*.42])for(const dz of [-depth*.38,depth*.38])
+    addBox(x+dx,.46,z+dz,.09,.9,.09,benchMetalMat,false);
+}
+addTable(-17,11,1.7,.8);
+addBox(-17,1.15,10.7,1.8,.22,3.1,enamelMat,false);
+addBox(-17,1.29,10.7,1.65,.08,2.8,new THREE.MeshStandardMaterial({color:0x827c6f,roughness:.96}),false);
+for(const z of [-3.5,-1.7]) {
+  addBox(-18.9,1.05,z,.7,.12,.7,benchMetalMat,false);
+  addBox(-18.9,1.55,z,.62,.9,.62,furnishingMat,false);
+}
+addTable(13,13,1.8,.95);
+addTable(17,13,1.8,.95);
+for(const [x,z] of [[12,14.4],[14,14.4],[16,14.4],[18,14.4]]) {
+  addBox(x,.48,z,.42,.9,.42,benchMetalMat,false);
+  addBox(x,.96,z,.46,.12,.46,furnishingMat,false);
+}
+for(const x of [10.5,12.5,14.5,16.5,18.5]) {
+  const locker=new THREE.Mesh(new THREE.BoxGeometry(.8,2.1,.72),enamelMat);
+  locker.position.set(x,1.05,16.6); locker.castShadow=true; locker.receiveShadow=true; scene.add(locker);
+  const vent=new THREE.Mesh(new THREE.BoxGeometry(.36,.055,.025),doorMetalMat);
+  vent.position.set(x,1.66,16.22); scene.add(vent);
+}
+for(const [x,z,color] of [[-17,8,0x77bbce],[14,12,0xffd69a],[12,9,0x9cae8c]]) {
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,.1,10),fixtureMetal);
+  shade.position.set(x,3.45,z); scene.add(shade);
+  const roomLight=new THREE.PointLight(color,1.15,7);
+  roomLight.position.set(x,3.2,z); scene.add(roomLight);
+}
+const brassKeyMat=new THREE.MeshStandardMaterial({color:0xd9a83b,metalness:.82,roughness:.25,emissive:0x4b2c05,emissiveIntensity:.3});
+const keyGlowMat=new THREE.MeshBasicMaterial({color:0xffd66b,transparent:true,opacity:.2});
+function makeBrassKey() {
+  const key=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,8,18),brassKeyMat);
+  ring.position.x=-.16; ring.castShadow=true; key.add(ring);
+  const shaft=new THREE.Mesh(new THREE.BoxGeometry(.42,.055,.055),brassKeyMat);
+  shaft.position.x=.13; shaft.castShadow=true; key.add(shaft);
+  const tooth=new THREE.Mesh(new THREE.BoxGeometry(.065,.13,.055),brassKeyMat);
+  tooth.position.set(.28,-.06,0); tooth.castShadow=true; key.add(tooth);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.32,8,8),keyGlowMat);
+  glow.position.y=.08; key.add(glow);
+  return key;
+}
+const brassKeyPositions=[[-17,-17],[-2,-11],[15,-14],[17,-3],[-15,9],[-3,16],[11,12],[1,5]];
+const brassKeys=brassKeyPositions.map(([x,z],index)=>{
+  const group=makeBrassKey();
+  group.position.set(x,.22,z);
+  group.rotation.set(.35,index*1.7,.3);
+  group.userData.collected=false;
+  const light=new THREE.PointLight(0xffc653,.55,2.3);
+  light.position.set(x,.55,z); scene.add(light);
+  group.userData.light=light;
+  scene.add(group);
+  return group;
+});
+const forgedKey=makeBrassKey();
+forgedKey.scale.setScalar(1.35);
+forgedKey.position.set(16,1.36,-10.1);
+forgedKey.visible=false;
+scene.add(forgedKey);
+const securityCardMat=new THREE.MeshStandardMaterial({color:0x274947,metalness:.55,roughness:.36,emissive:0x0b2825,emissiveIntensity:.35});
+const fuseMat=new THREE.MeshStandardMaterial({color:0xd9c38b,metalness:.42,roughness:.34,emissive:0x403012,emissiveIntensity:.25});
+function makePickup(x,z,kind,index,floorIndex=groundFloorIndex) {
+  const pickup=new THREE.Group();
+  if(kind==='record'||kind==='keycard') {
+    const card=new THREE.Mesh(new THREE.BoxGeometry(.48,.055,.32),securityCardMat.clone());
+    card.material.color.setHex(kind==='keycard'?0x365568:0x274947);
+    card.rotation.y=-.32; pickup.add(card);
+    const stripe=new THREE.Mesh(new THREE.BoxGeometry(.3,.012,.045),new THREE.MeshBasicMaterial({color:kind==='keycard'?0x65c9e6:0x7be0ad}));
+    stripe.position.set(0,.035,.075); stripe.rotation.y=-.32; pickup.add(stripe);
+  } else if(kind==='operatingKey') {
+    const key=makeBrassKey(); key.scale.setScalar(.78); pickup.add(key);
+  } else {
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.42,8),fuseMat);
+    body.rotation.z=Math.PI/2; pickup.add(body);
+    for(const side of [-1,1]) {
+      const cap=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.07,8),doorMetalMat);
+      cap.rotation.z=Math.PI/2; cap.position.x=side*.23; pickup.add(cap);
+    }
+  }
+  const floorHeight=floorLevels[floorIndex].height;
+  pickup.position.set(x,floorHeight+.55,z);
+  pickup.userData.kind=kind; pickup.userData.index=index; pickup.userData.floorIndex=floorIndex; pickup.userData.collected=false;
+  for(const part of pickup.children)part.castShadow=true;
+  const light=new THREE.PointLight(kind==='keycard'?0x54c8e8:kind==='record'?0x71d2b0:0xe8c66d,.65,2.4);
+  light.position.set(x,floorHeight+.72,z); scene.add(light); pickup.userData.light=light;
+  scene.add(pickup);
+  return pickup;
+}
+const securityKeycard=makePickup(-18.5,-11,'keycard',0,groundFloorIndex);
+const operatingKey=makePickup(1,-11,'operatingKey',0,2);
+const securityCards=[[1,-13,2],[14,3,3],[-17,12,2]].map(([x,z,floorIndex],i)=>makePickup(x,z,'record',i,floorIndex));
+const generatorFuses=[[2,8],[12,16],[-16,-8]].map(([x,z],i)=>makePickup(x,z,'fuse',i,basementFloorIndex));
+const noteCanvas=document.createElement('canvas');
+noteCanvas.width=384; noteCanvas.height=256;
+const noteContext=noteCanvas.getContext('2d');
+noteContext.fillStyle='#d5c9a9'; noteContext.fillRect(0,0,384,256);
+noteContext.fillStyle='#29261f'; noteContext.font='bold 27px Georgia'; noteContext.fillText('CASE FILE 04',24,48);
+noteContext.font='20px Georgia'; noteContext.fillText('Basement lab password:',24,104);
+noteContext.font='bold 30px monospace'; noteContext.fillText('NIGHTSHIFT',24,158);
+noteContext.font='17px Georgia'; noteContext.fillText('Do not enter after lights-out.',24,210);
+const securityNote=new THREE.Mesh(
+  new THREE.PlaneGeometry(.72,.48),
+  new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(noteCanvas),roughness:.95,side:THREE.DoubleSide})
+);
+securityNote.position.set(-7,floorLevels[3].height+1.06,6);
+securityNote.rotation.x=-Math.PI/2;
+securityNote.userData.floorIndex=3;
+scene.add(securityNote);
+const generatorPanel=new THREE.Group();
+generatorPanel.position.set(12,floorLevels[basementFloorIndex].height+1.25,9);
+const panelBody=new THREE.Mesh(new THREE.BoxGeometry(.9,1.15,.22),enamelMat);
+panelBody.castShadow=true; panelBody.receiveShadow=true; generatorPanel.add(panelBody);
+const panelScreen=new THREE.Mesh(new THREE.BoxGeometry(.48,.24,.035),officeScreenMat);
+panelScreen.position.set(0,.2,.13); generatorPanel.add(panelScreen);
+for(let i=0;i<3;i++) {
+  const indicator=new THREE.Mesh(new THREE.SphereGeometry(.055,8,8),new THREE.MeshBasicMaterial({color:0xb83f32}));
+  indicator.position.set(-.23+i*.23,-.2,.15); generatorPanel.add(indicator);
+}
+scene.add(generatorPanel);
+const labSpecimen=new THREE.Group();
+labSpecimen.position.set(-17,floorLevels[basementFloorIndex].height,-7);
+const specimenTable=new THREE.Mesh(new THREE.BoxGeometry(1.35,.14,.75),benchTopMat);
+specimenTable.position.y=.9; specimenTable.castShadow=true; specimenTable.receiveShadow=true; labSpecimen.add(specimenTable);
+for(const x of [-.48,.48]) {
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.09,.9,.09),benchMetalMat);
+  leg.position.set(x,.45,0); leg.castShadow=true; labSpecimen.add(leg);
+}
+const sampleJar=new THREE.Mesh(
+  new THREE.CylinderGeometry(.13,.15,.4,10),
+  new THREE.MeshStandardMaterial({color:0x9ca86e,emissive:0x33401a,emissiveIntensity:.7,transparent:true,opacity:.8,roughness:.25})
+);
+sampleJar.position.set(0,1.18,0); sampleJar.castShadow=true; labSpecimen.add(sampleJar);
+const sampleGlow=new THREE.PointLight(0x99b957,.55,2.2);
+sampleGlow.position.set(-17,floorLevels[basementFloorIndex].height+1.5,-7); scene.add(sampleGlow);
+scene.add(labSpecimen);
+const searchableCabinets=[];
+function addSearchableCabinet(x,z,loot='battery',floorIndex=groundFloorIndex) {
+  const group=new THREE.Group();
+  group.position.set(x,floorLevels[floorIndex].height,z);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.15,.6),enamelMat);
+  body.position.y=.58; body.castShadow=true; body.receiveShadow=true; group.add(body);
+  const drawer=new THREE.Mesh(new THREE.BoxGeometry(.9,.29,.07),doorMetalMat);
+  drawer.position.set(0,.76,.34); drawer.castShadow=true; group.add(drawer);
+  const pull=new THREE.Mesh(new THREE.BoxGeometry(.2,.045,.045),benchMetalMat);
+  pull.position.set(0,.76,.39); group.add(pull);
+  scene.add(group);
+  searchableCabinets.push({x,z,loot,floorIndex,searched:false,group,drawer});
+}
+addSearchableCabinet(-18,5);
+addSearchableCabinet(3,14);
+addSearchableCabinet(18,-7);
+for(let floorIndex=0;floorIndex<floorLevels.length;floorIndex++)
+  if(floorIndex!==groundFloorIndex)addSearchableCabinet(-18,5,'battery',floorIndex);
+const dustGeometry=new THREE.BufferGeometry();
+const dustPositions=new Float32Array(360*3);
+for(let i=0;i<360;i++) {
+  dustPositions[i*3]=(Math.random()-.5)*38;
+  dustPositions[i*3+1]=.25+Math.random()*3.4;
+  dustPositions[i*3+2]=(Math.random()-.5)*38;
+}
+dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
+const dustParticles=new THREE.Points(
+  dustGeometry,
+  new THREE.PointsMaterial({color:0xc2b99f,size:.035,transparent:true,opacity:.32,depthWrite:false})
+);
+scene.add(dustParticles);
+function addHospitalBed(x,z,floorHeight) {
+  const bed=new THREE.Group();
+  bed.position.set(x,floorHeight,z);
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(1.85,.16,2.9),benchMetalMat);
+  frame.position.y=.48; frame.castShadow=true; frame.receiveShadow=true; bed.add(frame);
+  const mattress=new THREE.Mesh(new THREE.BoxGeometry(1.72,.24,2.72),new THREE.MeshStandardMaterial({color:0xb8b8ac,roughness:.96}));
+  mattress.position.y=.68; mattress.castShadow=true; bed.add(mattress);
+  const pillow=new THREE.Mesh(new THREE.BoxGeometry(1.05,.18,.52),new THREE.MeshStandardMaterial({color:0xd3d0c3,roughness:1}));
+  pillow.position.set(0,.88,-1.02); bed.add(pillow);
+  for(const zOffset of [-1.25,1.25])for(const xOffset of [-.78,.78]) {
+    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.5,8),benchMetalMat);
+    leg.position.set(xOffset,.24,zOffset); leg.castShadow=true; bed.add(leg);
+  }
+  for(const side of [-1,1]) {
+    const rail=new THREE.Mesh(new THREE.BoxGeometry(.07,.34,1.75),doorMetalMat);
+    rail.position.set(side*.91,.72,-.1); rail.castShadow=true; bed.add(rail);
+  }
+  scene.add(bed);
+}
+function addWheelchair(x,z,floorHeight) {
+  const chair=new THREE.Group();
+  chair.position.set(x,floorHeight,z);
+  const seat=new THREE.Mesh(new THREE.BoxGeometry(.58,.12,.58),enamelMat);
+  seat.position.y=.68; chair.add(seat);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(.58,.82,.1),enamelMat);
+  back.position.set(0,1.08,-.28); chair.add(back);
+  for(const side of [-1,1]) {
+    const wheel=new THREE.Mesh(new THREE.TorusGeometry(.36,.055,8,18),doorMetalMat);
+    wheel.position.set(side*.42,.4,-.08); wheel.rotation.y=Math.PI/2; wheel.castShadow=true; chair.add(wheel);
+    const arm=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,.56),benchMetalMat);
+    arm.position.set(side*.37,.95,-.05); chair.add(arm);
+    const foot=new THREE.Mesh(new THREE.BoxGeometry(.22,.06,.36),doorMetalMat);
+    foot.position.set(side*.2,.24,.58); chair.add(foot);
+  }
+  scene.add(chair);
+}
+function addMedicalCart(x,z,floorHeight) {
+  const cart=new THREE.Group();
+  cart.position.set(x,floorHeight,z);
+  const tray=new THREE.Mesh(new THREE.BoxGeometry(.95,.12,.62),enamelMat);
+  tray.position.y=.82; tray.castShadow=true; cart.add(tray);
+  for(const dx of [-.4,.4])for(const dz of [-.23,.23]) {
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.82,8),doorMetalMat);
+    post.position.set(dx,.42,dz); cart.add(post);
+    const caster=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),doorMetalMat);
+    caster.position.set(dx,.09,dz); cart.add(caster);
+  }
+  scene.add(cart);
+}
+function addSecurityCamera(x,z,yaw,floorHeight) {
+  const cameraMount=new THREE.Group();
+  cameraMount.position.set(x,floorHeight+3.18,z);
+  cameraMount.rotation.y=yaw;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.34,.2,.26),benchMetalMat);
+  body.castShadow=true; cameraMount.add(body);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.08,10),new THREE.MeshStandardMaterial({color:0x9b2623,emissive:0x451010,emissiveIntensity:.35,roughness:.4}));
+  lens.rotation.x=Math.PI/2; lens.position.z=-.16; cameraMount.add(lens);
+  scene.add(cameraMount);
+}
+const hospitalFloorStatic=[...new Set(visionOccluders)].filter(mesh=>
+  mesh.parent===scene&&Math.abs(mesh.position.x)<=21&&Math.abs(mesh.position.z)<=21
+);
+function duplicateHospitalFloor(floorIndex) {
+  const floor=floorLevels[floorIndex];
+  const offset=floor.height;
+  if(offset!==0) {
+    addBox(0,offset-.25,0,42,.5,42,floorMat,false);
+    if(floorIndex!==floorLevels.length-1)addBox(0,offset+4,0,42,.3,42,ceilingMat,false);
+    for(const source of hospitalFloorStatic) {
+      const copy=source.clone();
+      copy.position.y+=offset;
+      copy.castShadow=true; copy.receiveShadow=true;
+      scene.add(copy); visionOccluders.push(copy);
+    }
+    const dustCopy=dustParticles.clone();
+    dustCopy.position.y=offset; scene.add(dustCopy);
+  }
+  const labelSets={
+    0:[['MORGUE',-17,-17],['MAINTENANCE',10,-18],['GENERATOR ROOM',7,8],['SECRET LAB',-15,-5],['EMERGENCY EXIT',16,18]],
+      1:[['RECEPTION / ER',0,2],['SECURITY OFFICE',-16,-12],['NURSE STATION',-7,6],['PHARMACY',7,8],['CAFETERIA',15,12],['PATIENT WARD',-16,9]],
+    2:[['ICU',-16,9],['OPERATING ROOM 02',-5,-8],['PRE-OP',1,-13],['MEDICAL LAB',12,3],['DOCTOR OFFICE',-7,6]],
+    3:[['PSYCHIATRIC WARD',-16,9],['ISOLATION 03',-5,-8],['MEDICAL RECORDS',-7,6],['RESTRICTED LAB',12,3]],
+    4:[['WATER TANKS',15,-15],['VENTILATION',-15,-15],['ROOF ESCAPE',17,18]]
+  };
+  for(const [text,x,z] of labelSets[floorIndex])addRoomSign(text,x,3.35,z,0,offset);
+  addSecurityCamera(-19,-18,Math.PI/4,offset);
+  addSecurityCamera(19,1,-Math.PI/4,offset);
+  addMedicalCart(-10,7,offset);
+  addWheelchair(-16,10,offset);
+  if(floorIndex===0) {
+    for(const z of [-17,-14,-11]) {
+      const drawer=new THREE.Mesh(new THREE.BoxGeometry(1.4,.5,.75),enamelMat);
+      drawer.position.set(-17,1.1,z); drawer.castShadow=true; drawer.receiveShadow=true; scene.add(drawer);
+      const handle=new THREE.Mesh(new THREE.BoxGeometry(.24,.055,.04),doorMetalMat);
+      handle.position.set(-17,1.1,z+.4); scene.add(handle);
+    }
+    const secretDoorSign=new THREE.PointLight(0xb72d2d,1.1,5);
+    secretDoorSign.position.set(17,2,18); scene.add(secretDoorSign);
+  } else if(floorIndex===2) {
+    addHospitalBed(-17,10,offset);
+    addHospitalBed(15,-13,offset);
+    addTable(11,7,1.1,.7);
+    const surgicalLamp=new THREE.Mesh(new THREE.CylinderGeometry(.62,.42,.12,16),doorMetalMat);
+    surgicalLamp.position.set(-5,offset+3.25,-11); scene.add(surgicalLamp);
+  } else if(floorIndex===3) {
+    addHospitalBed(-17,10,offset);
+    addHospitalBed(14,-12,offset);
+    for(const x of [-18,-16,-14]) {
+      const bars=new THREE.Mesh(new THREE.BoxGeometry(.04,1.6,.06),doorMetalMat);
+      bars.position.set(x,offset+1.8,8); scene.add(bars);
+    }
+  } else if(floorIndex===4) {
+    for(const [x,z] of [[15,-14],[17,-14],[15,-11]]) {
+      const tank=new THREE.Mesh(new THREE.CylinderGeometry(.85,.9,2.4,12),enamelMat);
+      tank.position.set(x,offset+1.2,z); tank.castShadow=true; tank.receiveShadow=true; scene.add(tank);
+    }
+    for(const [x,z] of [[-16,-14],[-12,-14],[-8,-14]]) {
+      const vent=new THREE.Mesh(new THREE.BoxGeometry(1.4,.5,1.1),benchMetalMat);
+      vent.position.set(x,offset+.28,z); vent.castShadow=true; scene.add(vent);
+    }
+  } else {
+    addHospitalBed(-17,10,offset);
+    addWheelchair(14,12,offset);
+    addMedicalCart(12,-10,offset);
+  }
+  const light=new THREE.PointLight(floorIndex===4?0x83aeb5:0xd5e1d8,1.2,12);
+  light.position.set(0,offset+3.4,0); scene.add(light);
+}
+for(let floorIndex=0;floorIndex<floorLevels.length;floorIndex++)
+  if(floorIndex!==groundFloorIndex)duplicateHospitalFloor(floorIndex);
+for(let floorIndex=0;floorIndex<floorLevels.length;floorIndex++) {
+  const offset=floorLevels[floorIndex].height;
+  const elevator=new THREE.Group();
+  elevator.position.set(1,offset,12);
+  const elevatorMetal=new THREE.MeshStandardMaterial({color:0x57615d,metalness:.62,roughness:.48});
+  for(const x of [-1,1]) {
+    const wall=new THREE.Mesh(new THREE.BoxGeometry(.12,3.5,2.3),elevatorMetal);
+    wall.position.set(x,1.75,0); wall.castShadow=true; wall.receiveShadow=true; elevator.add(wall);
+  }
+  const back=new THREE.Mesh(new THREE.BoxGeometry(2.1,3.5,.12),elevatorMetal);
+  back.position.set(0,1.75,-1.12); back.castShadow=true; elevator.add(back);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(1.95,.12,2.05),doorMetalMat);
+  floor.position.set(0,.06,0); elevator.add(floor);
+  const control=new THREE.Mesh(new THREE.BoxGeometry(.12,.58,.12),new THREE.MeshStandardMaterial({color:0x9a3030,emissive:0x350a0a}));
+  control.position.set(.84,1.35,.76); elevator.add(control);
+  scene.add(elevator);
+  const liftLight=new THREE.PointLight(0xffc78d,.8,4);
+  liftLight.position.set(1,offset+2.6,12); scene.add(liftLight);
+}
+for(let floorIndex=0;floorIndex<floorLevels.length;floorIndex++) {
+  const offset=floorLevels[floorIndex].height;
+  for(let step=0;step<9;step++) {
+    const stair=new THREE.Mesh(new THREE.BoxGeometry(1.8,.16,.52),enamelMat);
+    stair.position.set(0,offset+(floorIndex===floorLevels.length-1?-step*.45:step*.45)+(floorIndex===floorLevels.length-1?-.08:.08),11-step*.48);
+    stair.castShadow=true; stair.receiveShadow=true; scene.add(stair);
+  }
+  for(const x of [-.95,.95]) {
+    const rail=new THREE.Mesh(new THREE.BoxGeometry(.07,1.2,4.2),doorMetalMat);
+    rail.position.set(x,offset+2,9.05); rail.castShadow=true; scene.add(rail);
+  }
+}
+const bloodCanvas=document.createElement('canvas');
+bloodCanvas.width=bloodCanvas.height=256;
+const bloodContext=bloodCanvas.getContext('2d');
+for(let i=0;i<90;i++) {
+  const radius=Math.random()*17+2;
+  bloodContext.fillStyle=`rgba(${70+Math.random()*65},${Math.random()*8},${Math.random()*7},${Math.random()*.7+.18})`;
+  bloodContext.beginPath();
+  bloodContext.ellipse(Math.random()*256,Math.random()*256,radius,radius*(.4+Math.random()),Math.random()*Math.PI,0,Math.PI*2);
+  bloodContext.fill();
+}
+const bloodTexture=new THREE.CanvasTexture(bloodCanvas);
+bloodTexture.colorSpace=THREE.SRGBColorSpace;
+const bloodMaterial=new THREE.MeshBasicMaterial({map:bloodTexture,transparent:true,opacity:.72,depthWrite:false,side:THREE.DoubleSide});
+for(const floor of floorLevels) {
+  const stain=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.9),bloodMaterial);
+  stain.rotation.x=-Math.PI/2; stain.position.set(14,floor.height+.015,10); scene.add(stain);
+  const wallStain=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.4),bloodMaterial);
+  wallStain.position.set(-20.67,floor.height+1.35,-7); wallStain.rotation.y=Math.PI/2; scene.add(wallStain);
+}
+const menuBackdrop=new THREE.Group();
+menuBackdrop.position.set(0,0,13);
+scene.add(menuBackdrop);
+const menuBackdropLights=[];
+function addMenuBackdropMesh(geometry,material,x,y,z,rotationY=0) {
+  const mesh=new THREE.Mesh(geometry,material);
+  mesh.position.set(x,y,z); mesh.rotation.y=rotationY; mesh.castShadow=true; mesh.receiveShadow=true;
+  menuBackdrop.add(mesh);
+  return mesh;
+}
+addMenuBackdropMesh(new THREE.BoxGeometry(8,.3,20),floorMat,0,-.2,-9);
+addMenuBackdropMesh(new THREE.BoxGeometry(.3,4,20),wallMat,-4,2,-9);
+addMenuBackdropMesh(new THREE.BoxGeometry(.3,4,20),wallMat,4,2,-9);
+addMenuBackdropMesh(new THREE.BoxGeometry(8,.25,20),ceilingMat,0,4.05,-9);
+addMenuBackdropMesh(new THREE.BoxGeometry(2.5,4,.3),wallMat,-2.75,2,-19);
+addMenuBackdropMesh(new THREE.BoxGeometry(2.5,4,.3),wallMat,2.75,2,-19);
+addMenuBackdropMesh(new THREE.BoxGeometry(3,1,.3),wallMat,0,3.5,-19);
+const menuDoorMaterial=new THREE.MeshStandardMaterial({color:0x433d34,metalness:.25,roughness:.86});
+for(const side of [-1,1]) {
+  for(const z of [-3,-9,-15]) {
+    addMenuBackdropMesh(new THREE.BoxGeometry(.12,2.5,1.3),menuDoorMaterial,side*3.79,1.3,z);
+    addMenuBackdropMesh(new THREE.BoxGeometry(.2,.35,.035),doorMetalMat,side*3.69,1.55,z+.28);
+  }
+}
+const menuBedMat=new THREE.MeshStandardMaterial({color:0x9b9b8e,roughness:.95});
+const menuBedFrameMat=new THREE.MeshStandardMaterial({color:0x48504d,metalness:.58,roughness:.6});
+addMenuBackdropMesh(new THREE.BoxGeometry(1.35,.2,2.7),menuBedMat,-2.45,.82,-5);
+addMenuBackdropMesh(new THREE.BoxGeometry(1.18,.18,2.45),new THREE.MeshStandardMaterial({color:0x777e79,roughness:.98}),-2.45,.99,-5);
+addMenuBackdropMesh(new THREE.BoxGeometry(1.1,.22,.46),new THREE.MeshStandardMaterial({color:0xb8b3a5,roughness:.95}),-2.45,1.16,-6.02);
+for(const x of [-3,-1.9])for(const z of [-6.1,-3.9])
+  addMenuBackdropMesh(new THREE.CylinderGeometry(.055,.055,.72,8),menuBedFrameMat,x,.36,z);
+for(const side of [-1,1])
+  addMenuBackdropMesh(new THREE.BoxGeometry(.07,.72,.07),menuBedFrameMat,-2.45+side*.69,1.17,-3.75);
+const menuWheelchairMat=new THREE.MeshStandardMaterial({color:0x414744,metalness:.65,roughness:.58});
+for(const x of [2.05,2.95]) {
+  const wheel=addMenuBackdropMesh(new THREE.TorusGeometry(.38,.045,8,18),menuWheelchairMat,x,.48,-8.2);
+  wheel.rotation.y=Math.PI/2;
+  addMenuBackdropMesh(new THREE.BoxGeometry(.08,.72,.08),menuWheelchairMat,x,.65,-8.2);
+}
+addMenuBackdropMesh(new THREE.BoxGeometry(1.05,.12,.9),menuBedMat,2.5,.72,-8.2);
+addMenuBackdropMesh(new THREE.BoxGeometry(1.05,.1,.12),menuWheelchairMat,2.5,1.05,-8.58);
+addMenuBackdropMesh(new THREE.BoxGeometry(3,.18,1),benchTopMat,0,.98,-16);
+addMenuBackdropMesh(new THREE.BoxGeometry(3,.8,.82),benchTopMat,0,.48,-16);
+const menuSignCanvas=document.createElement('canvas');
+menuSignCanvas.width=384; menuSignCanvas.height=96;
+const menuSignContext=menuSignCanvas.getContext('2d');
+menuSignContext.fillStyle='#18201e'; menuSignContext.fillRect(0,0,384,96);
+menuSignContext.strokeStyle='#a18b61'; menuSignContext.lineWidth=6; menuSignContext.strokeRect(4,4,376,88);
+menuSignContext.fillStyle='#d9d0b8'; menuSignContext.font='bold 34px Arial'; menuSignContext.textAlign='center';
+menuSignContext.fillText('RECEPTION  •  WARD 03',192,60);
+const menuSignTexture=new THREE.CanvasTexture(menuSignCanvas);
+menuSignTexture.colorSpace=THREE.SRGBColorSpace;
+addMenuBackdropMesh(new THREE.PlaneGeometry(3,.75),new THREE.MeshBasicMaterial({map:menuSignTexture,side:THREE.DoubleSide}),0,2.7,-18.78);
+const menuStain=addMenuBackdropMesh(new THREE.PlaneGeometry(1.7,1.05),bloodMaterial,0,.012,-10);
+menuStain.rotation.x=-Math.PI/2;
+const menuWallStain=addMenuBackdropMesh(new THREE.PlaneGeometry(1.2,1.6),bloodMaterial,3.82,1.6,-11);
+menuWallStain.rotation.y=-Math.PI/2;
+for(const z of [-3,-9,-15]) {
+  addMenuBackdropMesh(new THREE.BoxGeometry(1.4,.08,.54),fixtureMetal,0,3.76,z);
+  addMenuBackdropMesh(new THREE.BoxGeometry(1.08,.04,.32),bulbMat.clone(),0,3.68,z);
+  const light=new THREE.PointLight(0xc9d2cf,4.8,14);
+  light.position.set(0,3.48,z); menuBackdrop.add(light);
+  menuBackdropLights.push({light,base:light.intensity,phase:Math.random()*Math.PI*2});
+}
+const menuEmergencyLamp=new THREE.PointLight(0xb42627,2.2,7);
+menuEmergencyLamp.position.set(3.55,2.9,-9); menuBackdrop.add(menuEmergencyLamp);
 
 const monster = new THREE.Group();
 const monsterOptions = {
@@ -335,7 +968,7 @@ monsterAura.position.set(0,1.5,0);
 monster.add(monsterAura);
 monster.position.set(-16,0,-16); scene.add(monster);
 
-let running=false, started=false, gameEnded=false, stamina=100, yaw=0, pitch=0;
+let running=false, started=false, gameEnded=false, paused=false, stamina=100, yaw=0, pitch=0;
 const keys={};
 const mobileMove=new THREE.Vector2();
 let joystickPointerId=null;
@@ -350,7 +983,22 @@ let proximityCompressor=null;
 let proximitySource=null;
 const proximityBuffers=new Map();
 const proximityLoads=new Map();
+let keysCollected=0;
 let hasAccessKey=false;
+let securityCardsCollected=0;
+let generatorFusesCollected=0;
+let securityOfficeFound=false;
+let securityKeycardCollected=false;
+let operatingKeyCollected=false;
+let securityCodeFound=false;
+let generatorPowered=false;
+let labSearched=false;
+let flashlightBattery=100;
+let flashlightOn=true;
+let lastBatteryShown=100;
+let mapVisible=false;
+let nextAmbientAt=0;
+let notificationUntil=0;
 let isHiding=false;
 let aiState='patrol';
 let lastSeenPosition=new THREE.Vector3();
@@ -366,6 +1014,78 @@ const gridMin=-20, gridStep=.7, gridSize=58;
 const pathDirections=[[1,0],[-1,0],[0,1],[0,-1]];
 const sightRaycaster=new THREE.Raycaster();
 const sightDirection=new THREE.Vector3();
+
+function objectiveText() {
+  if(!securityOfficeFound)return 'FIND THE SECURITY OFFICE — GROUND FLOOR';
+  if(!securityKeycardCollected)return 'RECOVER THE MISSING SECURITY KEYCARD';
+  if(generatorFusesCollected<3)return `FIND 3 GENERATOR FUSES — BASEMENT (${generatorFusesCollected}/3)`;
+  if(!generatorPowered)return 'RESTORE POWER AT THE BASEMENT GENERATOR';
+  if(!operatingKeyCollected)return 'FIND THE OPERATING ROOM ACCESS KEY — SECOND FLOOR';
+  if(securityCardsCollected<3)return `RECOVER MEDICAL RECORDS — ${securityCardsCollected}/3`;
+  if(!securityCodeFound)return 'DISCOVER THE BASEMENT LAB PASSWORD';
+  if(laboratoryDoor.locked)return 'UNLOCK THE RESTRICTED BASEMENT LAB';
+  if(!labSearched)return 'SEARCH THE SECRET LABORATORY';
+  if(keysCollected<brassKeys.length)return `COLLECT 8 BRASS KEYS — ${keysCollected} / ${brassKeys.length}`;
+  if(!hasAccessKey)return 'FIND THE EMERGENCY EXIT KEY';
+  return 'UNLOCK THE GREEN EXIT AND ESCAPE';
+}
+function notify(text,duration=2.8) {
+  notificationUntil=performance.now()*.001+duration;
+  message.textContent=text;
+}
+function updateMissionUI() {
+  const steps=[
+    {label:'Find the security office',done:securityOfficeFound},
+    {label:'Recover the security keycard',done:securityKeycardCollected},
+    {label:`Basement fuses ${generatorFusesCollected}/3`,done:generatorFusesCollected>=3},
+    {label:'Restore basement power',done:generatorPowered},
+    {label:'Operating-room access key',done:operatingKeyCollected},
+    {label:`Medical records ${securityCardsCollected}/3`,done:securityCardsCollected>=3},
+    {label:'Discover lab password',done:securityCodeFound},
+    {label:'Search the secret laboratory',done:labSearched},
+    {label:`Brass keys ${keysCollected}/8`,done:keysCollected>=8},
+    {label:'Find the emergency exit key',done:hasAccessKey}
+  ];
+  let activeFound=false;
+  missionStepsElement.replaceChildren(...steps.map(step=>{
+    const item=document.createElement('div');
+    item.className=`missionStep${step.done?' done':!activeFound?' active':''}`;
+    item.textContent=`${step.done?'✓':!activeFound?'▸':'·'} ${step.label}`;
+    if(!step.done)activeFound=true;
+    return item;
+  }));
+  inventoryElement.innerHTML=`KEYS &nbsp; ${keysCollected}/8<br>KEYCARD &nbsp; ${securityKeycardCollected?'YES':'NO'}<br>O.R. KEY &nbsp; ${operatingKeyCollected?'YES':'NO'}<br>RECORDS &nbsp; ${securityCardsCollected}/3<br>FLASHLIGHT &nbsp; ${Math.ceil(flashlightBattery)}%`;
+  objective.textContent=objectiveText();
+}
+function updateLabAccess() {
+  const unlocked=securityKeycardCollected&&generatorPowered&&operatingKeyCollected&&securityCardsCollected>=3&&securityCodeFound;
+  const wasUnlocked=doors.some(door=>door.name==='laboratory door'&&!door.locked);
+  for(const door of doors)if(door.name==='laboratory door')door.locked=!unlocked;
+  operatingRoomDoor.locked=!operatingKeyCollected;
+  if(unlocked&&!wasUnlocked)notify('LABORATORY ACCESS GRANTED');
+  updateMissionUI();
+}
+function drawMiniMap() {
+  if(!mapVisible)return;
+  const size=mapCanvas.width, scale=size/42;
+  mapContext.clearRect(0,0,size,size);
+  mapContext.fillStyle='#111714'; mapContext.fillRect(0,0,size,size);
+  mapContext.strokeStyle='#796d53'; mapContext.lineWidth=1;
+  mapContext.strokeRect(1,1,size-2,size-2);
+  mapContext.fillStyle='#4b4d45';
+  for(const collider of colliders) {
+    const x=(collider.minX+21)*scale,z=(collider.minZ+21)*scale;
+    mapContext.fillRect(x,z,Math.max(1,(collider.maxX-collider.minX)*scale),Math.max(1,(collider.maxZ-collider.minZ)*scale));
+  }
+  const px=(player.x+21)*scale,pz=(player.z+21)*scale;
+  mapContext.fillStyle='#e7d28f'; mapContext.beginPath(); mapContext.arc(px,pz,3.2,0,Math.PI*2); mapContext.fill();
+  if(monster.position.z<=21.5) {
+    mapContext.fillStyle='#bd332f'; mapContext.beginPath();
+    mapContext.arc((monster.position.x+21)*scale,(monster.position.z+21)*scale,3,0,Math.PI*2); mapContext.fill();
+  }
+  mapContext.fillStyle='#aaa'; mapContext.font='8px Arial'; mapContext.fillText('N',size-11,10);
+  mapContext.font='bold 10px Arial'; mapContext.fillText(floorLevels[currentFloorIndex].label,6,12);
+}
 
 function beep(freq=90,duration=.18,type='sawtooth',volume=.04) {
   try {
@@ -448,6 +1168,7 @@ function blocked(x,z) {
   const r=0.38;
   if(colliders.some(c=>x+r>c.minX&&x-r<c.maxX&&z+r>c.minZ&&z-r<c.maxZ))return true;
   return doors.some(door=>{
+    if(door.floorIndex!==currentFloorIndex)return false;
     const dx=x-door.group.position.x, dz=z-door.group.position.z;
     const angle=door.group.rotation.y, cos=Math.cos(angle), sin=Math.sin(angle);
     const localX=cos*dx-sin*dz, localZ=sin*dx+cos*dz;
@@ -511,7 +1232,17 @@ function monsterCanSeePlayer(distance) {
   const obstruction=sightRaycaster.intersectObjects(visionOccluders,false)[0];
   return !obstruction||obstruction.distance>distance-.2;
 }
-function updateMonsterAI(dt,now,dist) {
+function updateMonsterAI(dt,now,dist,playerOutside) {
+  if(playerOutside) {
+    if(monster.position.z>20.4)monster.position.z=20.4;
+    if(aiState!=='patrol') {
+      aiState='patrol';
+      monsterPath=[];
+      pathTargetKey='';
+      pathRefreshAt=0;
+    }
+    return false;
+  }
   const seesPlayer=monsterCanSeePlayer(dist);
   if(seesPlayer) {
     aiState='chase'; lastSeenPosition.set(player.x,0,player.z); lastSeenAt=now;
@@ -548,7 +1279,7 @@ function updateMonsterAI(dt,now,dist) {
   const next=monsterPath[0]||target;
   const dx=next.x-monster.position.x,dz=next.z-monster.position.z;
   const distanceToNext=Math.hypot(dx,dz);
-  const speed=aiState==='chase'?3.6+(dist<8?.85:0)+(stamina<20?.45:0):aiState==='search'?2.1:1.5;
+  const speed=aiState==='chase'?5.2+(dist<8?1:0)+(stamina<20?.5:0):aiState==='search'?2.3:1.7;
   if(distanceToNext>.05) {
     const step=Math.min(speed*dt,distanceToNext);
     const nextX=monster.position.x+dx/distanceToNext*step;
@@ -579,6 +1310,48 @@ function updateProximityAudio(distance,dt) {
     stopProximityAudio();
   }
 }
+function toggleFlashlight() {
+  if(!running||paused)return;
+  if(flashlightBattery<=0) {
+    flashlightOn=false; playerLamp.visible=false;
+    flashlightStatus.textContent='FLASHLIGHT — BATTERY EMPTY';
+    return;
+  }
+  flashlightOn=!flashlightOn;
+  playerLamp.visible=flashlightOn;
+  flashlightStatus.textContent=`FLASHLIGHT ${flashlightOn?'ON':'OFF'} — ${Math.ceil(flashlightBattery)}%`;
+}
+function toggleMap() {
+  if(!running||paused)return;
+  mapVisible=!mapVisible;
+  mapWrap.style.display=mapVisible?'block':'none';
+}
+function togglePause() {
+  if(!running||gameEnded)return;
+  paused=!paused;
+  pauseOverlay.style.display=paused?'flex':'none';
+  if(paused) {
+    releaseTouchControls();
+    for(const key in keys)keys[key]=false;
+    stopProximityAudio();
+    document.exitPointerLock?.();
+  } else {
+    message.textContent=objectiveText();
+    prepareProximityAudio();
+    if(!matchMedia('(pointer: coarse)').matches)document.body.requestPointerLock?.();
+  }
+  if(paused)message.textContent='PAUSED';
+}
+function changeFloor(floorIndex) {
+  if(floorIndex<0||floorIndex>=floorLevels.length||floorIndex===currentFloorIndex)return;
+  currentFloorIndex=floorIndex;
+  player.y=floorLevels[floorIndex].height+1.7;
+  camera.position.set(player.x,player.y,player.z);
+  monster.position.y=floorLevels[floorIndex].height;
+  floorIndicator.textContent=floorLevels[floorIndex].label;
+  message.textContent=`${floorLevels[floorIndex].label} — ${objectiveText()}`;
+  beep(230,.18,'triangle',.04);
+}
 function interact() {
   if(isHiding) {
     isHiding=false;
@@ -587,7 +1360,22 @@ function interact() {
     message.textContent='YOU LEFT THE CABINET';
     return;
   }
-  if(Math.hypot(player.x-cabinet.position.x,player.z-(cabinet.position.z-1))<2.1) {
+  if(Math.hypot(player.x-elevatorPosition.x,player.z-elevatorPosition.z)<2.5) {
+    changeFloor((currentFloorIndex+1)%floorLevels.length);
+    return;
+  }
+  if(Math.hypot(player.x-stairPosition.x,player.z-stairPosition.z)<2.5) {
+    const nextFloor=currentFloorIndex===floorLevels.length-1?currentFloorIndex-1:currentFloorIndex+1;
+    changeFloor(nextFloor);
+    return;
+  }
+  if(currentFloorIndex===groundFloorIndex&&!securityOfficeFound&&Math.hypot(player.x+16.5,player.z+10)<2.8) {
+    securityOfficeFound=true;
+    notify('SECURITY OFFICE LOCATED — FIND THE MISSING KEYCARD');
+    updateMissionUI();
+    return;
+  }
+  if(currentFloorIndex===groundFloorIndex&&Math.hypot(player.x-cabinet.position.x,player.z-(cabinet.position.z-1))<2.1) {
     isHiding=true;
     cabinetDoorTarget=0;
     player.set(cabinet.position.x,1.65,cabinet.position.z);
@@ -595,23 +1383,117 @@ function interact() {
     message.textContent='HIDDEN — STAY QUIET';
     return;
   }
-  if(!hasAccessKey&&accessKey.visible&&Math.hypot(player.x-accessKey.position.x,player.z-accessKey.position.z)<1.8) {
-    hasAccessKey=true;
-    accessKey.visible=false;
-    exitDoor.locked=false;
-    message.textContent='MAINTENANCE KEY ACQUIRED';
-    objective.textContent='RETURN TO THE GREEN EXIT';
-    beep(720,.12,'sine',.06);
+  for(const pickup of [securityKeycard,operatingKey,...securityCards,...generatorFuses]) {
+    if(pickup.userData.floorIndex!==currentFloorIndex)continue;
+    if(pickup.userData.collected||Math.hypot(player.x-pickup.position.x,player.z-pickup.position.z)>1.65)continue;
+    pickup.userData.collected=true;
+    pickup.visible=false;
+    pickup.userData.light.visible=false;
+    if(pickup.userData.kind==='keycard') {
+      securityKeycardCollected=true;
+      notify('SECURITY KEYCARD RECOVERED');
+      updateLabAccess();
+    } else if(pickup.userData.kind==='operatingKey') {
+      operatingKeyCollected=true;
+      notify('OPERATING ROOM KEY RECOVERED');
+      updateLabAccess();
+    } else if(pickup.userData.kind==='record') {
+      securityCardsCollected++;
+      notify(`MEDICAL RECORD RECOVERED — ${securityCardsCollected}/3`);
+      updateLabAccess();
+    } else {
+      generatorFusesCollected++;
+      notify(`GENERATOR FUSE RECOVERED — ${generatorFusesCollected}/3`);
+      updateMissionUI();
+    }
+    beep(570,.13,'sine',.055);
+    return;
+  }
+  if(currentFloorIndex===securityNote.userData.floorIndex&&!securityCodeFound&&Math.hypot(player.x-securityNote.position.x,player.z-securityNote.position.z)<1.8) {
+    securityCodeFound=true;
+    notify('BASEMENT LAB PASSWORD FOUND — NIGHTSHIFT');
+    updateLabAccess();
+    beep(650,.16,'sine',.05);
+    return;
+  }
+  if(currentFloorIndex===basementFloorIndex&&!labSearched&&!laboratoryDoor.locked&&Math.hypot(player.x-labSpecimen.position.x,player.z-labSpecimen.position.z)<1.9) {
+    labSearched=true;
+    notify('LAB SAMPLE SECURED — THE RESEARCH LOG IS YOURS');
+    updateMissionUI();
+    beep(690,.16,'sine',.055);
+    return;
+  }
+  if(currentFloorIndex===basementFloorIndex&&Math.hypot(player.x-generatorPanel.position.x,player.z-generatorPanel.position.z)<2.1) {
+    if(generatorFusesCollected<3) {
+      notify(`GENERATOR NEEDS 3 FUSES — ${generatorFusesCollected}/3`);
+      beep(110,.2,'square',.04);
+    } else if(!generatorPowered) {
+      generatorPowered=true;
+      for(const indicator of generatorPanel.children.slice(2))
+        indicator.material.color.setHex(0x54d78b);
+      notify('BACKUP GENERATOR ONLINE');
+      updateLabAccess();
+      beep(720,.28,'triangle',.06);
+    } else {
+      notify('GENERATOR IS RUNNING');
+    }
+    return;
+  }
+  const searchable=searchableCabinets.find(item=>item.floorIndex===currentFloorIndex&&!item.searched&&Math.hypot(player.x-item.x,player.z-item.z)<2);
+  if(searchable) {
+    searchable.searched=true;
+    searchable.drawer.position.z+=.28;
+    flashlightBattery=Math.min(100,flashlightBattery+35);
+    flashlightStatus.textContent='FLASHLIGHT BATTERY — F TOGGLE';
+    notify('DRAWER SEARCHED — FLASHLIGHT BATTERY FOUND');
+    updateMissionUI();
+    beep(420,.12,'triangle',.045);
+    return;
+  }
+  for(const key of brassKeys) {
+    if(currentFloorIndex!==groundFloorIndex)continue;
+    if(!key.userData.collected&&Math.hypot(player.x-key.position.x,player.z-key.position.z)<1.8) {
+      key.userData.collected=true;
+      key.visible=false;
+      key.userData.light.visible=false;
+      keysCollected++;
+      notify(keysCollected===brassKeys.length?'ALL 8 KEYS FOUND — FORGE THE EXIT KEY':'BRASS KEY FOUND');
+      updateMissionUI();
+      beep(540+keysCollected*30,.12,'sine',.06);
+      return;
+    }
+  }
+  const benchDistance=currentFloorIndex===groundFloorIndex?Math.hypot(player.x-16,player.z+10.1):Infinity;
+  if(benchDistance<2.4&&!hasAccessKey) {
+    if(keysCollected<brassKeys.length||!securityOfficeFound||!securityKeycardCollected||!generatorPowered||!operatingKeyCollected||securityCardsCollected<3||!securityCodeFound||laboratoryDoor.locked||!labSearched) {
+      notify('THE FORGE IS STILL MISSING FACILITY CLEARANCE');
+      objective.textContent=objectiveText();
+      beep(110,.2,'square',.04);
+    } else {
+      hasAccessKey=true;
+      forgedKey.visible=true;
+      exitDoor.locked=false;
+      notify('THE REAL EXIT KEY IS READY');
+      updateMissionUI();
+      beep(720,.2,'sine',.07);
+    }
     return;
   }
   const door=doors.reduce((closest,candidate)=>{
+    if(candidate.floorIndex!==currentFloorIndex)return closest;
     const distance=Math.hypot(player.x-candidate.x,player.z-candidate.z);
     return distance<closest.distance?{door:candidate,distance}:closest;
   },{door:null,distance:Infinity});
   if(!door.door||door.distance>2.5)return;
-  if(door.door.locked&&!hasAccessKey) {
-    message.textContent='THE EXIT IS LOCKED';
-    objective.textContent='FIND THE MAINTENANCE KEY IN THE SUPPLY ROOM';
+  if(door.door.locked) {
+    notify(door.door.name==='laboratory door'
+      ?'LAB LOCKED — NEEDS KEYCARD, POWER, OPERATING KEY, 3 RECORDS, AND PASSWORD'
+      :door.door.name==='operating room door'
+        ?'OPERATING ROOM LOCKED — FIND THE ACCESS KEY'
+        :door.door.name==='exterior access'
+          ?'THE EXTERIOR EXIT IS ON THE GROUND FLOOR'
+        :'THE EXIT IS LOCKED — FIND THE EMERGENCY EXIT KEY');
+    objective.textContent=objectiveText();
     beep(110,.2,'square',.04);
     return;
   }
@@ -639,21 +1521,48 @@ function releaseTouchControls() {
   sprintButton.classList.remove('active');
 }
 function reset() {
+  menuBackdrop.visible=false;
+  currentFloorIndex=groundFloorIndex;
   player.set(0,1.7,13); camera.position.copy(player); yaw=0; pitch=0;
   releaseTouchControls();
-  monster.position.set(-16,0,-16); monster.rotation.y=0; stamina=100; gameEnded=false; running=true;
+  monster.position.set(-16,0,-16); monster.rotation.y=0; stamina=100; gameEnded=false; paused=false; running=true;
   isHiding=false; aiState='patrol'; lastSeenAt=0; patrolIndex=0;
+  securityCardsCollected=0; generatorFusesCollected=0; securityOfficeFound=false; securityKeycardCollected=false; operatingKeyCollected=false; securityCodeFound=false; generatorPowered=false; labSearched=false;
+  flashlightBattery=100; lastBatteryShown=100; flashlightOn=true; playerLamp.visible=true;
+  notificationUntil=0;
+  nextAmbientAt=performance.now()*.001+8+Math.random()*8;
+  mapVisible=false; mapWrap.style.display='none'; pauseOverlay.style.display='none';
+  for(const pickup of [securityKeycard,operatingKey,...securityCards,...generatorFuses]) {
+    pickup.userData.collected=false; pickup.visible=true; pickup.userData.light.visible=true;
+  }
+  for(const searchable of searchableCabinets) {
+    searchable.searched=false;
+    searchable.drawer.position.z=.34;
+  }
+  for(const indicator of generatorPanel.children.slice(2))
+    indicator.material.color.setHex(0xb83f32);
   monsterPath=[]; pathTargetKey=''; pathRefreshAt=0;
   cabinetDoorAngle=1.45; cabinetDoorTarget=1.45; cabinetDoorPivot.rotation.y=cabinetDoorAngle;
   for(const key in keys)keys[key]=false;
-  hasAccessKey=false; accessKey.visible=true;
+  keysCollected=0;
+  hasAccessKey=false;
+  forgedKey.visible=false;
+  for(const key of brassKeys) {
+    key.userData.collected=false;
+    key.visible=true;
+    key.userData.light.visible=true;
+  }
+  runWarning.style.display='none';
+  safeZone.style.display='none';
   stopProximityAudio();
   for(const door of doors) {
     door.open=false; door.angle=0; door.group.rotation.y=door.baseYaw;
-    door.locked=door===exitDoor;
+    door.locked=door===exitDoor||door.name==='laboratory door'||door.name==='operating room door'||door.name==='exterior access';
   }
-  message.textContent='FIND THE MAINTENANCE KEY';
-  objective.textContent='SEARCH THE SUPPLY ROOM';
+  floorIndicator.textContent=floorLevels[groundFloorIndex].label;
+  message.textContent=objectiveText();
+  updateMissionUI();
+  flashlightStatus.textContent='FLASHLIGHT — F TOGGLE';
   interactHint.textContent='';
   gameOver.querySelector('h2').textContent='YOU GOT CAUGHT';
   gameOverMessage.textContent=`${selectedMonster.name} found you.`;
@@ -678,9 +1587,17 @@ document.addEventListener('pointerdown',()=>{
 });
 document.addEventListener('keydown',e=>{
   keys[e.code]=true;
-  if(e.code==='Escape'&&running)message.textContent='PAUSED — CLICK THE GAME TO RESUME';
-  if(e.code==='KeyE'&&!e.repeat&&running)interact();
+  if(e.code==='Escape'&&running&&!gameEnded)togglePause();
+  if(e.code==='KeyF'&&!e.repeat)toggleFlashlight();
+  if(e.code==='KeyM'&&!e.repeat)toggleMap();
+  if(e.code==='KeyE'&&!e.repeat&&running&&!paused)interact();
 });
+document.getElementById('resumeBtn').addEventListener('click',()=>{
+  if(paused)togglePause();
+});
+pauseButton.addEventListener('click',togglePause);
+mapButton.addEventListener('click',toggleMap);
+flashlightButton.addEventListener('click',toggleFlashlight);
 document.addEventListener('keyup',e=>keys[e.code]=false);
 moveJoystick.addEventListener('pointerdown',event=>{
   if(!running||joystickPointerId!==null)return;
@@ -696,7 +1613,7 @@ moveJoystick.addEventListener('pointerup',event=>{
   if(event.pointerId===joystickPointerId)releaseJoystick();
 });
 moveJoystick.addEventListener('pointercancel',releaseJoystick);
-interactButton.addEventListener('click',()=>{if(running)interact();});
+interactButton.addEventListener('click',()=>{if(running&&!paused)interact();});
 sprintButton.addEventListener('pointerdown',event=>{
   if(!running)return;
   event.preventDefault();
@@ -735,16 +1652,21 @@ document.addEventListener('visibilitychange',()=>{
 document.addEventListener('mousemove',e=>{
   if(document.pointerLockElement===document.body&&running){yaw-=e.movementX*0.0022;pitch-=e.movementY*0.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch));}
 });
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===document.body&&running)message.textContent=hasAccessKey?'UNLOCK THE GREEN EXIT':'FIND THE MAINTENANCE KEY';});
-renderer.domElement.addEventListener('click',()=>{if(running&&!document.pointerLockElement)document.body.requestPointerLock?.();});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===document.body&&running&&!paused)message.textContent=objectiveText();});
+renderer.domElement.addEventListener('click',()=>{if(running&&!paused&&!document.pointerLockElement)document.body.requestPointerLock?.();});
 
 function animate() {
   requestAnimationFrame(animate);
   const dt=Math.min(clock.getDelta(),0.04);
   const now=performance.now()*.001;
+  for(const fixture of menuBackdropLights) {
+    const failing=Math.sin(now*1.7+fixture.phase)>0.995;
+    fixture.light.intensity=fixture.base*(failing?.12:(.96+Math.sin(now*4+fixture.phase)*.025));
+  }
   for(const fixture of fixtures) {
     const failing=Math.sin(now*1.7+fixture.phase)>0.995;
-    fixture.light.intensity=fixture.base*(failing ? .12 : (.96+Math.sin(now*4+fixture.phase)*.025));
+    fixture.light.intensity=fixture.base*(generatorPowered?1:.24)*(failing ? .12 : (.96+Math.sin(now*4+fixture.phase)*.025));
+    fixture.bulb.material.emissiveIntensity=(generatorPowered?2.2:.72)*(failing?.12:1);
   }
   for(const door of doors) {
     door.angle=THREE.MathUtils.damp(door.angle,door.open?Math.PI/2:0,6,dt);
@@ -752,9 +1674,32 @@ function animate() {
   }
   cabinetDoorAngle=THREE.MathUtils.damp(cabinetDoorAngle,cabinetDoorTarget,8,dt);
   cabinetDoorPivot.rotation.y=cabinetDoorAngle;
-  accessKey.rotation.y=now*.8;
-  accessKey.position.y=.85+Math.sin(now*2)*.08;
-  if(running&&!gameEnded) {
+  for(const key of brassKeys)if(!key.userData.collected)key.rotation.y+=dt*.8;
+  forgedKey.rotation.y=now*.8;
+  for(const pickup of [securityKeycard,operatingKey,...securityCards,...generatorFuses]) {
+    if(!pickup.userData.collected)pickup.position.y=floorLevels[pickup.userData.floorIndex].height+.55+Math.sin(now*2.1+pickup.userData.index)*.045;
+  }
+  dustParticles.rotation.y+=dt*.008;
+  if(running&&!gameEnded&&!paused) {
+    if(flashlightOn) {
+      flashlightBattery=Math.max(0,flashlightBattery-.48*dt);
+      if(flashlightBattery===0) {
+        flashlightOn=false; playerLamp.visible=false;
+        flashlightStatus.textContent='FLASHLIGHT — BATTERY EMPTY';
+      }
+    }
+    const batteryShown=Math.ceil(flashlightBattery);
+    if(batteryShown!==lastBatteryShown) {
+      lastBatteryShown=batteryShown;
+      updateMissionUI();
+      flashlightStatus.textContent=flashlightBattery<=0
+        ?'FLASHLIGHT — BATTERY EMPTY'
+        :`FLASHLIGHT ${flashlightOn?'ON':'OFF'} — ${batteryShown}%`;
+    }
+    if(now>=nextAmbientAt) {
+      if(!isHiding)beep(48+Math.random()*34,.5+Math.random()*.5,'sine',.009);
+      nextAmbientAt=now+9+Math.random()*13;
+    }
     camera.rotation.order='YXZ'; camera.rotation.y=yaw; camera.rotation.x=pitch;
     const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
     const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
@@ -775,45 +1720,92 @@ function animate() {
     const nx=player.x+direction.x*speed*dt, nz=player.z+direction.z*speed*dt;
     if(!blocked(nx,player.z))player.x=nx;
     if(!blocked(player.x,nz))player.z=nz;
-    camera.position.set(player.x,isHiding?1.65:1.7+(moving?Math.sin(performance.now()*0.012)*0.035:0),player.z);
+    const floorHeight=floorLevels[currentFloorIndex].height;
+    camera.position.set(player.x,floorHeight+(isHiding?1.65:1.7+(moving?Math.sin(performance.now()*0.012)*0.035:0)),player.z);
     staminaBar.style.width=stamina+'%';
     const dx=player.x-monster.position.x, dz=player.z-monster.position.z;
     const dist=Math.hypot(dx,dz);
-    const seesPlayer=updateMonsterAI(dt,now,dist);
-    updateProximityAudio(dist,dt);
-    if(!isHiding&&dist<1.25)endGame();
-    if(hasAccessKey&&exitDoor.open&&player.z>21.35&&player.x>16.35&&player.x<19.65) {
+    const playerOutside=currentFloorIndex===groundFloorIndex&&player.z>21.5;
+    const seesPlayer=updateMonsterAI(dt,now,dist,playerOutside);
+    monster.position.y=floorLevels[currentFloorIndex].height+Math.abs(Math.sin(performance.now()*0.009))*0.06;
+    updateProximityAudio(playerOutside?hearingRadius:dist,dt);
+    if(!isHiding&&!playerOutside&&dist<1.25)endGame();
+    if(currentFloorIndex===groundFloorIndex&&hasAccessKey&&exitDoor.open&&player.z>77&&player.x>16.35&&player.x<19.65) {
       running=false; hud.style.display='none'; gameOver.style.display='flex';
       gameOver.querySelector('h2').textContent='YOU ESCAPED';
-      gameOver.querySelector('p').textContent='You found the key and made it out.';
+      gameOver.querySelector('p').textContent='You restored power, recovered the records, cleared the laboratory, and escaped the hospital.';
       stopProximityAudio();
       document.exitPointerLock?.();
     }
-    const keyDistance=Math.hypot(player.x-accessKey.position.x,player.z-accessKey.position.z);
+    let nearestKeyDistance=Infinity;
+    if(currentFloorIndex===groundFloorIndex)
+      for(const key of brassKeys)if(!key.userData.collected)nearestKeyDistance=Math.min(nearestKeyDistance,Math.hypot(player.x-key.position.x,player.z-key.position.z));
     const nearestDoor=doors.reduce((closest,door)=>{
+      if(door.floorIndex!==currentFloorIndex)return closest;
       const distance=Math.hypot(player.x-door.x,player.z-door.z);
       return distance<closest.distance?{door,distance}:closest;
     },{door:null,distance:Infinity});
-    const cabinetDistance=Math.hypot(player.x-cabinet.position.x,player.z-(cabinet.position.z-1));
+    const cabinetDistance=currentFloorIndex===groundFloorIndex?Math.hypot(player.x-cabinet.position.x,player.z-(cabinet.position.z-1)):Infinity;
+    const benchDistance=currentFloorIndex===groundFloorIndex?Math.hypot(player.x-16,player.z+10.1):Infinity;
+    const nearForge=benchDistance<2.4&&!hasAccessKey;
+    const nearestPickup=[securityKeycard,operatingKey,...securityCards,...generatorFuses].find(pickup=>
+      pickup.userData.floorIndex===currentFloorIndex&&!pickup.userData.collected&&Math.hypot(player.x-pickup.position.x,player.z-pickup.position.z)<1.9
+    );
+    const nearNote=currentFloorIndex===securityNote.userData.floorIndex&&!securityCodeFound&&Math.hypot(player.x-securityNote.position.x,player.z-securityNote.position.z)<1.9;
+    const nearGenerator=currentFloorIndex===basementFloorIndex&&Math.hypot(player.x-generatorPanel.position.x,player.z-generatorPanel.position.z)<2.2;
+    const nearSearchable=searchableCabinets.some(item=>item.floorIndex===currentFloorIndex&&!item.searched&&Math.hypot(player.x-item.x,player.z-item.z)<2);
+    const nearLabSample=currentFloorIndex===basementFloorIndex&&!labSearched&&!laboratoryDoor.locked&&Math.hypot(player.x-labSpecimen.position.x,player.z-labSpecimen.position.z)<2;
+    const nearElevator=Math.hypot(player.x-elevatorPosition.x,player.z-elevatorPosition.z)<2.5;
+    const nearStairs=Math.hypot(player.x-stairPosition.x,player.z-stairPosition.z)<2.5;
+    const nearSecurityOffice=currentFloorIndex===groundFloorIndex&&!securityOfficeFound&&Math.hypot(player.x+16.5,player.z+10)<2.8;
     interactHint.textContent=isHiding
       ?'E — LEAVE THE CABINET'
+      :nearElevator
+        ?`E — ELEVATOR TO ${floorLevels[(currentFloorIndex+1)%floorLevels.length].label}`
+        :nearStairs
+          ?`E — STAIRS TO ${floorLevels[currentFloorIndex===floorLevels.length-1?currentFloorIndex-1:currentFloorIndex+1].label}`
+      :nearSecurityOffice
+        ?'E — SEARCH SECURITY OFFICE'
       :cabinetDistance<2.1
         ?'E — HIDE IN THE CABINET'
-        :!hasAccessKey&&accessKey.visible&&keyDistance<1.8
-          ?'E — TAKE THE MAINTENANCE KEY'
-      :nearestDoor.door&&nearestDoor.distance<2.5
-        ?nearestDoor.door.locked?'LOCKED — NEEDS MAINTENANCE KEY':`E — ${nearestDoor.door.open?'CLOSE':'OPEN'} ${nearestDoor.door.name.toUpperCase()}`
-        :'';
-    objective.textContent=hasAccessKey?'RETURN TO THE GREEN EXIT':'FIND THE MAINTENANCE KEY IN THE SUPPLY ROOM';
-    message.textContent=isHiding
+        :nearestPickup
+          ?`E — TAKE ${nearestPickup.userData.kind==='keycard'?'SECURITY KEYCARD':nearestPickup.userData.kind==='operatingKey'?'OPERATING KEY':nearestPickup.userData.kind==='record'?'MEDICAL RECORD':'FUSE'}`
+          :nearNote
+            ?'E — READ SECURITY MEMO'
+            :nearGenerator
+              ?generatorPowered?'GENERATOR ONLINE':'E — RESTORE GENERATOR'
+              :nearSearchable
+                ?'E — SEARCH DRAWER'
+                :nearLabSample
+                  ?'E — SECURE LAB SAMPLE'
+        :nearestKeyDistance<1.8
+          ?'E — TAKE BRASS KEY'
+          :nearForge&&keysCollected===brassKeys.length&&generatorPowered&&securityCardsCollected===3&&securityCodeFound&&labSearched&&securityOfficeFound&&securityKeycardCollected&&operatingKeyCollected
+            ?'E — TAKE THE EMERGENCY EXIT KEY'
+            :nearForge
+              ?'FORGE LOCKED — COMPLETE ALL FACILITY OBJECTIVES'
+              :nearestDoor.door&&nearestDoor.distance<2.5
+                ?nearestDoor.door.locked?'LOCKED — COMPLETE OBJECTIVES':`E — ${nearestDoor.door.open?'CLOSE':'OPEN'} ${nearestDoor.door.name.toUpperCase()}`
+                :'';
+    objective.textContent=currentFloorIndex===groundFloorIndex&&hasAccessKey&&player.z>21.5?'FOLLOW THE ROAD TO THE RESCUE POINT':objectiveText();
+    runWarning.style.display=seesPlayer?'block':'none';
+    safeZone.style.display=playerOutside?'block':'none';
+    const statusMessage=isHiding
       ?'HIDDEN — STAY QUIET'
+      :playerOutside
+        ?'SAFE YARD — KEEP RUNNING TO THE RESCUE POINT'
       :seesPlayer
         ?'IT SEES YOU — HIDE!'
         :aiState==='search'
           ?'IT IS SEARCHING NEARBY'
           :dist<7
             ?'IT IS CLOSE — FIND A HIDING PLACE'
-            :(hasAccessKey?'UNLOCK THE GREEN EXIT':'FIND THE MAINTENANCE KEY');
+            :hasAccessKey&&player.z>21.5
+              ?'KEEP RUNNING — RESCUE POINT AHEAD'
+              :objectiveText();
+    if(isHiding||playerOutside||seesPlayer||dist<7||now>=notificationUntil)
+      message.textContent=statusMessage;
+    drawMiniMap();
   }
   renderer.render(scene,camera);
 }
